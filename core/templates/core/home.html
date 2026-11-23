@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6d66b">
+    <title>Cantingdhurâ | Katalog Batik</title>
+    <link rel="stylesheet" href="{% static 'core/home.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Cantingdhurâ, Beranda">
+            <span class="brand-logo-frame">
+                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
+            </span>
+            <span class="brand-name">Cantingdhurâ</span>
+        </a>
+        <div class="header-actions" aria-label="Menu cepat">
+            <span class="header-icon" role="img" aria-label="Keranjang">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            </span>
+            <span class="header-icon" role="img" aria-label="Chat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H9l-5 3v-15Z"/></svg>
+            </span>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <section class="greeting" aria-labelledby="page-title">
+            <p>Selamat Pagi,</p>
+            <h1 id="page-title">eksplor batik klampar</h1>
+        </section>
+
+        <section class="catalog" aria-label="Katalog produk batik">
+            <div class="catalog-tools">
+                <label class="search-box">
+                    <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="visually-hidden">Cari produk</span>
+                    <input id="product-search" type="search" placeholder="Cari motif batik..." autocomplete="off">
+                    <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4 4"/></svg></span>
+                </label>
+                <div class="category-list" role="group" aria-label="Filter kategori">
+                    <button class="category-button is-selected" type="button" data-filter="all" aria-pressed="true">Semua</button>
+                    <button class="category-button" type="button" data-filter="tulis" aria-pressed="false">Batik Tulis</button>
+                    <button class="category-button" type="button" data-filter="cap" aria-pressed="false">Cap &amp; Kombinasi</button>
+                </div>
+            </div>
+            <div class="catalog-heading">
+                <h2>Motif pilihan</h2>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                {% for product in products %}
+                <article class="product-card" data-category="{{ product.category }}" data-search="{{ product.name|lower }} {{ product.kind|lower }}">
+                    <div class="product-art motif--{{ product.motif }}" role="img" aria-label="Motif batik {{ product.name }}">
+                        <span class="product-kind">{{ product.kind }}</span>
+                        {% if product.butuh_dp %}<span class="dp-label">Min. DP 50%</span>{% endif %}
+                        <span class="product-name">{{ product.name }}</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-price">{{ product.price }}</p>
+                        <div class="product-actions" aria-label="Aksi produk, tampilan demo">
+                            <span role="img" aria-label="Keranjang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span>
+                            <span role="img" aria-label="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H9l-5 3v-15Z"/></svg></span>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            <p class="result-count" id="result-count">{{ products|length }} koleksi</p>
+            <p class="empty-state" id="empty-state" hidden>Produk tidak ditemukan.</p>
+        </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Menu utama">
+        <div class="bottom-nav-inner">
+            <span class="nav-item is-current" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3V10Z"/></svg>Beranda</span>
+            <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M10.5 6.5l1.5 4-4 1.5"/></svg>Explore</span>
+            <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l2 3v15H4V6l2-3Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Pesananku</span>
+            <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</span>
+        </div>
+    </nav>
+
+    <script>
+        // Pencarian dan filter hanya menyaring kartu yang sudah tampil.
+        const searchInput = document.querySelector('#product-search');
+        const categoryButtons = document.querySelectorAll('.category-button');
+        const productCards = document.querySelectorAll('.product-card');
+        const resultCount = document.querySelector('#result-count');
+        const emptyState = document.querySelector('#empty-state');
+        let activeCategory = 'all';
+
+        function updateProducts() {
+            const searchTerm = searchInput.value.trim().toLocaleLowerCase('id');
+            let visibleCount = 0;
+
+            productCards.forEach((card) => {
+                const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+                const matchesSearch = card.dataset.search.toLocaleLowerCase('id').includes(searchTerm);
+                const isVisible = matchesCategory && matchesSearch;
+                card.hidden = !isVisible;
+                visibleCount += isVisible ? 1 : 0;
+            });
+
+            resultCount.textContent = `${visibleCount} koleksi`;
+            emptyState.hidden = visibleCount > 0;
+        }
+
+        categoryButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                activeCategory = button.dataset.filter;
+                categoryButtons.forEach((item) => {
+                    const isSelected = item === button;
+                    item.classList.toggle('is-selected', isSelected);
+                    item.setAttribute('aria-pressed', String(isSelected));
+                });
+                updateProducts();
+            });
+        });
+
+        searchInput.addEventListener('input', updateProducts);
+    </script>
+</body>
+</html>

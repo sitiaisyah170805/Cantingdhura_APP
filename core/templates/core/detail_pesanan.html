@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6d66b">
+    <title>Ringkasan Pesanan | Cantingdhurâ</title>
+    <link rel="stylesheet" href="{% static 'core/home.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
+            <span class="brand-logo-frame">
+                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
+            </span>
+            <span class="brand-name">Cantingdhurâ</span>
+        </a>
+    </header>
+
+    <main class="page-content detail-page">
+        <section class="order-panel">
+            <h1 class="order-heading">Ringkasan Pesanan</h1>
+            <dl class="order-details">
+                <dt>Nomor pesanan</dt><dd>#{{ pesanan.pk }}</dd>
+                <dt>Jenis pesanan</dt><dd>{{ pesanan.get_jenis_display }}</dd>
+                {% if pesanan.produk %}
+                <dt>Produk</dt><dd>{{ pesanan.produk.nama }}</dd>
+                {% endif %}
+                <dt>Nama</dt><dd>{{ pesanan.nama_pemesan }}</dd>
+                <dt>Nomor WhatsApp</dt><dd>{{ pesanan.nomor_whatsapp }}</dd>
+                <dt>Alamat</dt><dd>{{ pesanan.alamat|linebreaksbr }}</dd>
+                <dt>Jumlah</dt><dd>{{ pesanan.jumlah }}</dd>
+                <dt>Total</dt><dd>{{ total_display }}</dd>
+                <dt>DP 50%</dt><dd>{{ dp_display }}</dd>
+                <dt>Status</dt><dd><span class="order-status">{{ pesanan.status }}</span></dd>
+                {% if pesanan.catatan %}
+                <dt>Catatan</dt><dd>{{ pesanan.catatan|linebreaksbr }}</dd>
+                {% endif %}
+                {% if pesanan.jenis == 'custom' and pesanan.deskripsi_custom %}
+                <dt>Deskripsi motif</dt><dd>{{ pesanan.deskripsi_custom|linebreaksbr }}</dd>
+                {% endif %}
+            </dl>
+            <button class="order-button payment-button" type="button" disabled>Bayar DP</button>
+            <a class="back-home" href="{% url 'home' %}">Kembali ke Beranda</a>
+        </section>
+    </main>
+</body>
+</html>

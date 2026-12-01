@@ -44,7 +44,10 @@
                 <p class="detail-motif">Motif: {{ product.motif }}</p>
                 <p class="detail-price">{{ harga_display }}</p>
                 <p class="detail-description">{{ product.deskripsi }}</p>
-                <a class="order-button" href="#">Pesan Sekarang</a>
+                <div class="order-actions">
+                    <a class="order-button" href="{% url 'pesan_produk' product.pk %}">Pesan Sekarang</a>
+                    <a class="order-button order-button--secondary" href="{% url 'pesan_custom' product.pk %}">Pesan Custom</a>
+                </div>
             </div>
         </article>
     </main>

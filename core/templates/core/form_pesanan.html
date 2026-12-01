@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6d66b">
+    <title>Form Pemesanan | Cantingdhurâ</title>
+    <link rel="stylesheet" href="{% static 'core/home.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
+            <span class="brand-logo-frame">
+                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
+            </span>
+            <span class="brand-name">Cantingdhurâ</span>
+        </a>
+    </header>
+
+    <main class="page-content detail-page">
+        <a class="back-home" href="{% url 'detail_produk' product.pk %}">Kembali ke Detail Produk</a>
+        <section class="order-panel" data-price="{{ product.harga }}">
+            <h1 class="order-heading">Pesan {% if jenis_pesanan == 'custom' %}Custom{% else %}Sekarang{% endif %}</h1>
+            <p class="order-product-name">{{ product.nama }}</p>
+            <div class="order-summary" aria-live="polite">
+                <p>Harga produk <strong>{{ harga_display }}</strong></p>
+                <p>Total <strong id="order-total">{{ harga_display }}</strong></p>
+                <p>DP 50% <strong id="order-dp">{{ harga_display }}</strong></p>
+            </div>
+
+            <form method="post" class="order-form" novalidate>
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <ul class="form-errors">
+                        {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% if form.non_field_errors %}
+                <ul class="form-errors">
+                    {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+                <button class="order-button" type="submit">Buat Pesanan</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const panel = document.querySelector('.order-panel');
+            const jumlah = document.getElementById('id_jumlah');
+            const total = document.getElementById('order-total');
+            const dp = document.getElementById('order-dp');
+            const harga = Number(panel.dataset.price);
+            const formatRupiah = new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                maximumFractionDigits: 2
+            });
+
+            function perbaruiRingkasan() {
+                const kuantitas = Math.max(1, Number(jumlah.value) || 1);
+                total.textContent = formatRupiah.format(harga * kuantitas);
+                dp.textContent = formatRupiah.format(harga * kuantitas / 2);
+            }
+
+            jumlah.addEventListener('input', perbaruiRingkasan);
+            perbaruiRingkasan();
+        }());
+    </script>
+</body>
+</html>

@@ -1,7 +1,8 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
 
-from .models import Produk
+from .forms import PesananForm
+from .models import Pesanan, Produk
 
 
 MOTIF_CLASSES = {
@@ -12,6 +13,10 @@ MOTIF_CLASSES = {
 	"bunga karapan": "bunga",
 	"gelombang pagi": "gelombang",
 }
+
+
+def format_rupiah(amount):
+	return f"Rp {format(amount, ',.0f').replace(',', '.')}"
 
 
 def home(request):
@@ -44,4 +49,35 @@ def detail_produk(request, pk):
 		"product": produk,
 		"motif_class": motif_class,
 		"harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
+	})
+
+
+def form_pesanan(request, pk, jenis):
+	produk = get_object_or_404(Produk, pk=pk)
+	if jenis not in ('biasa', 'custom'):
+		raise ValueError(f'Jenis pesanan tidak dikenal: {jenis}')
+
+	form = PesananForm(
+		request.POST if request.method == 'POST' else None,
+		produk=produk,
+		jenis=jenis,
+	)
+	if request.method == 'POST' and form.is_valid():
+		pesanan = form.save()
+		return redirect('detail_pesanan', pk=pesanan.pk)
+
+	return render(request, 'core/form_pesanan.html', {
+		'product': produk,
+		'form': form,
+		'jenis_pesanan': jenis,
+		'harga_display': format_rupiah(produk.harga),
+	})
+
+
+def detail_pesanan(request, pk):
+	pesanan = get_object_or_404(Pesanan, pk=pk)
+	return render(request, 'core/detail_pesanan.html', {
+		'pesanan': pesanan,
+		'total_display': format_rupiah(pesanan.total_harga),
+		'dp_display': format_rupiah(pesanan.jumlah_dp),
 	})

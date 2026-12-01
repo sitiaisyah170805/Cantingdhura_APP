@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Produk
+from .models import Pesanan, Produk
 
 
 class HomePageTests(TestCase):
@@ -63,3 +63,101 @@ class ProductDetailTests(TestCase):
 		response = self.client.get(reverse('detail_produk', kwargs={'pk': 999999}))
 
 		self.assertEqual(response.status_code, 404)
+
+
+class PesananTests(TestCase):
+	def setUp(self):
+		self.produk = Produk.objects.create(
+			nama="Laut Senja",
+			jenis="Batik Tulis",
+			motif="Laut Senja",
+			harga="295000.00",
+		)
+
+	def test_valid_form_saves_order_with_half_payment(self):
+		response = self.client.post(
+			reverse('pesan_produk', kwargs={'pk': self.produk.pk}),
+			{
+				'nama_pemesan': 'Aisyah',
+				'nomor_whatsapp': '081234567890',
+				'alamat': 'Jl. Melati No. 5',
+				'jumlah': 2,
+				'catatan': 'Dikirim sore',
+			},
+		)
+
+		pesanan = Pesanan.objects.get()
+		self.assertRedirects(response, reverse('detail_pesanan', kwargs={'pk': pesanan.pk}))
+		self.assertEqual(pesanan.produk, self.produk)
+		self.assertEqual(pesanan.jenis, 'biasa')
+		self.assertEqual(pesanan.total_harga, 590000)
+		self.assertEqual(pesanan.jumlah_dp, 295000)
+		self.assertEqual(pesanan.status, 'Menunggu DP')
+
+	def test_invalid_form_is_rejected(self):
+		response = self.client.post(
+			reverse('pesan_produk', kwargs={'pk': self.produk.pk}),
+			{
+				'nama_pemesan': '',
+				'nomor_whatsapp': '123abc',
+				'alamat': '',
+				'jumlah': 0,
+			},
+		)
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(Pesanan.objects.count(), 0)
+		self.assertContains(response, 'Nama wajib diisi.')
+		self.assertContains(response, 'Nomor WhatsApp harus berupa 9 sampai 15 digit angka.')
+		self.assertContains(response, 'Alamat wajib diisi.')
+		self.assertContains(response, 'Jumlah minimal 1.')
+
+	def test_empty_form_shows_required_errors(self):
+		response = self.client.post(
+			reverse('pesan_produk', kwargs={'pk': self.produk.pk}),
+			{},
+		)
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(Pesanan.objects.count(), 0)
+		self.assertContains(response, 'Nama wajib diisi.')
+		self.assertContains(response, 'Nomor WhatsApp wajib diisi.')
+		self.assertContains(response, 'Alamat wajib diisi.')
+
+	def test_custom_form_saves_custom_description(self):
+		response = self.client.post(
+			reverse('pesan_custom', kwargs={'pk': self.produk.pk}),
+			{
+				'nama_pemesan': 'Aisyah',
+				'nomor_whatsapp': '081234567890',
+				'alamat': 'Jl. Melati No. 5',
+				'jumlah': 1,
+				'deskripsi_custom': 'Motif bunga, kain katun',
+			},
+		)
+
+		pesanan = Pesanan.objects.get()
+		self.assertEqual(response.status_code, 302)
+		self.assertEqual(pesanan.jenis, 'custom')
+		self.assertEqual(pesanan.deskripsi_custom, 'Motif bunga, kain katun')
+
+	def test_order_summary_shows_order_data(self):
+		pesanan = Pesanan.objects.create(
+			produk=self.produk,
+			jenis='biasa',
+			nama_pemesan='Aisyah',
+			nomor_whatsapp='081234567890',
+			alamat='Jl. Melati No. 5',
+			jumlah=2,
+		)
+
+		response = self.client.get(
+			reverse('detail_pesanan', kwargs={'pk': pesanan.pk})
+		)
+
+		self.assertEqual(response.status_code, 200)
+		self.assertContains(response, 'Laut Senja')
+		self.assertContains(response, 'Aisyah')
+		self.assertContains(response, 'Rp 590.000')
+		self.assertContains(response, 'Rp 295.000')
+		self.assertContains(response, 'Menunggu DP')

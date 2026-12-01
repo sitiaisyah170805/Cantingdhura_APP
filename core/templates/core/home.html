@@ -96,7 +96,7 @@
 
             <div class="product-grid" id="product-grid">
                 {% for product in products %}
-                <article class="product-card" data-category="{{ product.kategori }}" data-search="{{ product.nama|lower }} {{ product.jenis|lower }} {{ product.motif|lower }}">
+                <a class="product-card" href="{% url 'detail_produk' product.id %}" data-category="{{ product.kategori }}" data-search="{{ product.nama|lower }} {{ product.jenis|lower }} {{ product.motif|lower }}">
                     <div class="product-art motif--{{ product.motif_class }}" role="img" aria-label="Motif batik {{ product.nama }}">
                         {% if product.gambar %}<img class="product-image" src="{{ product.gambar }}" alt="Motif batik {{ product.nama }}">{% endif %}
                         <span class="product-kind">{{ product.jenis }}</span>
@@ -110,7 +110,7 @@
                             <span role="img" aria-label="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H9l-5 3v-15Z"/></svg></span>
                         </div>
                     </div>
-                </article>
+                </a>
                 {% endfor %}
             </div>
             <p class="result-count" id="result-count">{{ products|length }} koleksi</p>

@@ -568,7 +568,13 @@ input { font: inherit; }
 .order-details dt { color: #756451; font-size: 13px; font-weight: 600; }
 .order-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-size: 14px; }
 .order-status { display: inline-block; padding: 4px 9px; border-radius: 20px; background: #fff1b1; color: #62451c; font-weight: 700; }
-.payment-button:disabled { opacity: .6; cursor: not-allowed; }
+.payment-panel { max-width: 520px; margin: 0 auto; }
+.payment-amount { font-size: 16px; font-weight: 800; }
+.qris-simulation { display: grid; justify-items: center; gap: 8px; width: fit-content; max-width: 100%; margin: 20px auto; padding: 14px; border: 1px solid #eadfcf; border-radius: 10px; background: #fffdfa; }
+.qris-pattern { display: block; width: min(58vw, 220px); height: auto; aspect-ratio: 1; padding: 8px; border: 1px solid #eadfcf; border-radius: 5px; background: #fff; shape-rendering: crispEdges; }
+.qris-label { color: #756451; font-size: 11px; font-weight: 700; }
+.payment-form .order-button { width: 100%; margin-top: 0; cursor: pointer; }
+.payment-confirmed { margin: 18px 0; padding: 12px; border-radius: 9px; background: #fff1b1; color: #62451c; font-size: 14px; font-weight: 700; text-align: center; }
 .order-panel > .back-home { margin: 12px 0 0; }
 
 @media (min-width: 700px) {

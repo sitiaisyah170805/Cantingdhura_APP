@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6d66b">
+    <title>Pembayaran DP | Cantingdhurâ</title>
+    <link rel="stylesheet" href="{% static 'core/home.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
+            <span class="brand-logo-frame">
+                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
+            </span>
+            <span class="brand-name">Cantingdhurâ</span>
+        </a>
+    </header>
+
+    <main class="page-content detail-page">
+        <section class="order-panel payment-panel">
+            <h1 class="order-heading">Pembayaran DP</h1>
+            <dl class="order-details">
+                <dt>Nomor pesanan</dt><dd>#{{ pesanan.pk }}</dd>
+                <dt>Produk</dt><dd>{{ nama_produk }}</dd>
+                <dt>Nominal DP</dt><dd class="payment-amount">{{ dp_display }}</dd>
+            </dl>
+
+            <div class="qris-simulation">
+                <svg class="qris-pattern" viewBox="0 0 21 21" role="img" aria-label="Pola QRIS simulasi">
+                    <rect width="21" height="21" fill="#fff"/>
+                    <path fill="#32271c" d="M1 1h7v7H1zM13 1h7v7h-7zM1 13h7v7H1z"/>
+                    <path fill="#fff" d="M2 2h5v5H2zM14 2h5v5h-5zM2 14h5v5H2z"/>
+                    <path fill="#32271c" d="M3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3z
+                        M9 1h2v2H9zM9 5h2v1H9zM9 8h2v2H9zM12 9h2v2h-2z
+                        M15 9h2v2h-2zM18 9h2v2h-2zM1 9h2v2H1zM5 9h2v2H5z
+                        M8 11h2v2H8zM11 12h2v2h-2zM14 12h2v2h-2zM18 12h2v2h-2z
+                        M9 15h2v2H9zM12 15h2v2h-2zM15 15h2v2h-2zM18 16h2v2h-2z
+                        M9 19h2v1H9zM12 18h2v2h-2zM15 19h2v1h-2z"/>
+                </svg>
+                <span class="qris-label">QRIS Simulasi</span>
+            </div>
+
+            {% if dp_sudah_diterima %}
+            <p class="payment-confirmed" role="status">DP sudah diterima</p>
+            {% else %}
+            <form method="post" class="payment-form">
+                {% csrf_token %}
+                <button class="order-button payment-button" type="submit">Saya Sudah Bayar</button>
+            </form>
+            {% endif %}
+            <a class="back-home" href="{% url 'detail_pesanan' pesanan.pk %}">Kembali ke Ringkasan Pesanan</a>
+        </section>
+    </main>
+</body>
+</html>

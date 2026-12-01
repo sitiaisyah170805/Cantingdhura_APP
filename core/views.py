@@ -81,3 +81,22 @@ def detail_pesanan(request, pk):
 		'total_display': format_rupiah(pesanan.total_harga),
 		'dp_display': format_rupiah(pesanan.jumlah_dp),
 	})
+
+
+def bayar_dp(request, pk):
+	pesanan = get_object_or_404(Pesanan, pk=pk)
+	if request.method == 'POST':
+		updated = Pesanan.objects.filter(
+			pk=pk,
+			status='Menunggu DP',
+		).update(status='DP Diterima')
+		if updated:
+			return redirect('detail_pesanan', pk=pk)
+		pesanan.refresh_from_db()
+
+	return render(request, 'core/bayar_dp.html', {
+		'pesanan': pesanan,
+		'nama_produk': pesanan.produk.nama if pesanan.produk else 'Pesanan custom',
+		'dp_display': format_rupiah(pesanan.jumlah_dp),
+		'dp_sudah_diterima': pesanan.status != 'Menunggu DP',
+	})

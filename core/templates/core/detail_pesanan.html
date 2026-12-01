@@ -41,7 +41,11 @@
                 <dt>Deskripsi motif</dt><dd>{{ pesanan.deskripsi_custom|linebreaksbr }}</dd>
                 {% endif %}
             </dl>
-            <button class="order-button payment-button" type="button" disabled>Bayar DP</button>
+            {% if pesanan.status == 'Menunggu DP' %}
+            <a class="order-button payment-button" href="{% url 'bayar_dp' pesanan.pk %}">Bayar DP</a>
+            {% else %}
+            <p class="payment-confirmed" role="status">DP sudah diterima</p>
+            {% endif %}
             <a class="back-home" href="{% url 'home' %}">Kembali ke Beranda</a>
         </section>
     </main>

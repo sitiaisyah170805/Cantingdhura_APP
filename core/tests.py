@@ -161,3 +161,65 @@ class PesananTests(TestCase):
 		self.assertContains(response, 'Rp 590.000')
 		self.assertContains(response, 'Rp 295.000')
 		self.assertContains(response, 'Menunggu DP')
+		self.assertContains(response, reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+
+	def test_payment_page_shows_order_and_dp_amount(self):
+		pesanan = Pesanan.objects.create(
+			produk=self.produk,
+			jenis='biasa',
+			nama_pemesan='Aisyah',
+			nomor_whatsapp='081234567890',
+			alamat='Jl. Melati No. 5',
+			jumlah=2,
+		)
+
+		response = self.client.get(reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertContains(response, f'#{pesanan.pk}')
+		self.assertContains(response, 'Laut Senja')
+		self.assertContains(response, 'Rp 295.000')
+		self.assertContains(response, 'QRIS Simulasi')
+		self.assertContains(response, 'Saya Sudah Bayar')
+
+	def test_payment_post_updates_pending_order(self):
+		pesanan = Pesanan.objects.create(
+			produk=self.produk,
+			jenis='biasa',
+			nama_pemesan='Aisyah',
+			nomor_whatsapp='081234567890',
+			alamat='Jl. Melati No. 5',
+			jumlah=2,
+		)
+
+		response = self.client.post(reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+
+		pesanan.refresh_from_db()
+		self.assertRedirects(response, reverse('detail_pesanan', kwargs={'pk': pesanan.pk}))
+		self.assertEqual(pesanan.status, 'DP Diterima')
+
+	def test_second_payment_post_does_not_change_paid_order(self):
+		pesanan = Pesanan.objects.create(
+			produk=self.produk,
+			jenis='biasa',
+			nama_pemesan='Aisyah',
+			nomor_whatsapp='081234567890',
+			alamat='Jl. Melati No. 5',
+			jumlah=2,
+		)
+
+		self.client.post(reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+		response = self.client.post(reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+
+		pesanan.refresh_from_db()
+		self.assertEqual(response.status_code, 200)
+		self.assertContains(response, 'DP sudah diterima')
+		self.assertEqual(pesanan.status, 'DP Diterima')
+		summary = self.client.get(reverse('detail_pesanan', kwargs={'pk': pesanan.pk}))
+		self.assertContains(summary, 'DP sudah diterima')
+		self.assertNotContains(summary, reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+
+	def test_payment_page_returns_404_for_missing_order(self):
+		response = self.client.get(reverse('bayar_dp', kwargs={'pk': 999999}))
+
+		self.assertEqual(response.status_code, 404)

@@ -1,3 +1,5 @@
+import re
+
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
 
@@ -17,6 +19,15 @@ MOTIF_CLASSES = {
 
 def format_rupiah(amount):
 	return f"Rp {format(amount, ',.0f').replace(',', '.')}"
+
+
+def normalize_nomor_whatsapp(value):
+	nomor = re.sub(r'[\s-]+', '', value)
+	if nomor.startswith('+62'):
+		return '0' + nomor[3:]
+	if nomor.startswith('62'):
+		return '0' + nomor[2:]
+	return nomor
 
 
 def home(request):
@@ -76,10 +87,24 @@ def form_pesanan(request, pk, jenis):
 
 def detail_pesanan(request, pk):
 	pesanan = get_object_or_404(Pesanan, pk=pk)
+	status_tahapan = ('Menunggu DP', 'DP Diterima', 'Diproses', 'Selesai')
+	status_steps = []
+	if pesanan.status in status_tahapan:
+		current_step = status_tahapan.index(pesanan.status)
+		status_steps = [
+			{
+				'label': label,
+				'state': 'complete' if index < current_step else (
+					'current' if index == current_step else 'upcoming'
+				),
+			}
+			for index, label in enumerate(status_tahapan)
+		]
 	return render(request, 'core/detail_pesanan.html', {
 		'pesanan': pesanan,
 		'total_display': format_rupiah(pesanan.total_harga),
 		'dp_display': format_rupiah(pesanan.jumlah_dp),
+		'status_steps': status_steps,
 	})
 
 
@@ -99,4 +124,38 @@ def bayar_dp(request, pk):
 		'nama_produk': pesanan.produk.nama if pesanan.produk else 'Pesanan custom',
 		'dp_display': format_rupiah(pesanan.jumlah_dp),
 		'dp_sudah_diterima': pesanan.status != 'Menunggu DP',
+	})
+
+
+def pesananku(request):
+	nomor_input = request.GET.get('nomor_whatsapp', '')
+	sudah_mencari = 'nomor_whatsapp' in request.GET
+	pesanan_list = []
+	pesan_error = ''
+	pesan_kosong = False
+
+	if sudah_mencari:
+		nomor_dicari = normalize_nomor_whatsapp(nomor_input)
+		if not nomor_dicari:
+			pesan_error = 'Nomor WhatsApp wajib diisi.'
+		else:
+			pesanan_list = []
+			for pesanan in Pesanan.objects.select_related('produk').order_by(
+				'-dibuat_pada',
+				'-pk',
+			):
+				if normalize_nomor_whatsapp(pesanan.nomor_whatsapp) == nomor_dicari:
+					pesanan_list.append({
+						'pesanan': pesanan,
+						'total_display': format_rupiah(pesanan.total_harga),
+						'dp_display': format_rupiah(pesanan.jumlah_dp),
+					})
+			pesan_kosong = not pesanan_list
+
+	return render(request, 'core/pesananku.html', {
+		'nomor_input': nomor_input,
+		'sudah_mencari': sudah_mencari,
+		'pesanan_list': pesanan_list,
+		'pesan_error': pesan_error,
+		'pesan_kosong': pesan_kosong,
 	})

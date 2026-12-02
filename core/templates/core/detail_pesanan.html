@@ -33,7 +33,7 @@
                 <dt>Jumlah</dt><dd>{{ pesanan.jumlah }}</dd>
                 <dt>Total</dt><dd>{{ total_display }}</dd>
                 <dt>DP 50%</dt><dd>{{ dp_display }}</dd>
-                <dt>Status</dt><dd><span class="order-status">{{ pesanan.status }}</span></dd>
+                <dt>Status</dt><dd><span class="order-status{% if pesanan.status == 'Dibatalkan' %} order-status--cancelled{% endif %}">{{ pesanan.status }}</span></dd>
                 {% if pesanan.catatan %}
                 <dt>Catatan</dt><dd>{{ pesanan.catatan|linebreaksbr }}</dd>
                 {% endif %}
@@ -41,6 +41,16 @@
                 <dt>Deskripsi motif</dt><dd>{{ pesanan.deskripsi_custom|linebreaksbr }}</dd>
                 {% endif %}
             </dl>
+            {% if pesanan.status != 'Dibatalkan' and status_steps %}
+            <ol class="status-timeline" aria-label="Tahapan status pesanan">
+                {% for step in status_steps %}
+                <li class="status-step status-step--{{ step.state }}"{% if step.state == 'current' %} aria-current="step"{% endif %}>
+                    <span class="status-step-marker">{{ forloop.counter }}</span>
+                    <span class="status-step-label">{{ step.label }}</span>
+                </li>
+                {% endfor %}
+            </ol>
+            {% endif %}
             {% if pesanan.status == 'Menunggu DP' %}
             <a class="order-button payment-button" href="{% url 'bayar_dp' pesanan.pk %}">Bayar DP</a>
             {% else %}

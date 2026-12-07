@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6d66b">
+    <title>{% block title %}Cantingdhurâ{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/home.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
+            <span class="brand-logo-frame">
+                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
+            </span>
+            <span class="brand-name">Cantingdhurâ</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+            <a{% if request.resolver_match.url_name == 'home' %} class="is-current" aria-current="page"{% endif %} href="{% url 'home' %}">Beranda</a>
+            <a href="{% url 'home' %}#catalog">Koleksi Batik</a>
+            <a{% if request.resolver_match.url_name == 'pesananku' %} class="is-current" aria-current="page"{% endif %} href="{% url 'pesananku' %}">Pesanan</a>
+            <a href="{% url 'home' %}#tentang-kami">Tentang Kami</a>
+        </nav>
+        <div class="header-actions" aria-label="Aksi akun dan pesanan">
+            <a class="header-icon" href="{% url 'pesananku' %}" aria-label="Lihat pesanan">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            </a>
+            <span class="header-icon" role="img" aria-label="Profil">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    {% block footer %}
+    <footer class="site-footer" id="tentang-kami">
+        <div class="site-footer-inner">
+            <div class="footer-branding">
+                <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
+                    <span class="brand-logo-frame"><img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt=""></span>
+                    <span class="brand-name">Cantingdhurâ</span>
+                </a>
+                <p>Koleksi batik Madura dari Sentra Batik Klampar, Pamekasan.</p>
+            </div>
+            <nav class="footer-links" aria-label="Tautan footer">
+                <a href="{% url 'home' %}#catalog">Koleksi Batik</a>
+                <a href="{% url 'pesananku' %}">Pesananku</a>
+            </nav>
+            <p class="footer-location">Sentra Batik Klampar · Pamekasan</p>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <nav class="bottom-nav" aria-label="Menu utama">
+        <div class="bottom-nav-inner">
+            <a class="nav-item{% if request.resolver_match.url_name == 'home' %} is-current{% endif %}" href="{% url 'home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3V10Z"/></svg>Beranda</a>
+            <a class="nav-item" href="{% url 'home' %}#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M10.5 6.5l1.5 4-4 1.5"/></svg>Explore</a>
+            <a class="nav-item{% if request.resolver_match.url_name == 'pesananku' %} is-current{% endif %}" href="{% url 'pesananku' %}"{% if request.resolver_match.url_name == 'pesananku' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l2 3v15H4V6l2-3Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Pesananku</a>
+            <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</span>
+        </div>
+    </nav>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

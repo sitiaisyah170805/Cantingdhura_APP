@@ -1,23 +1,6 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6d66b">
-    <title>Form Pemesanan | Cantingdhurâ</title>
-    <link rel="stylesheet" href="{% static 'core/home.css' %}">
-</head>
-<body>
-    <header class="topbar">
-        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
-            <span class="brand-logo-frame">
-                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
-            </span>
-            <span class="brand-name">Cantingdhurâ</span>
-        </a>
-    </header>
-
+{% extends "core/base.html" %}
+{% block title %}Form Pemesanan | Cantingdhurâ{% endblock %}
+{% block content %}
     <main class="page-content detail-page">
         <a class="back-home" href="{% url 'detail_produk' product.pk %}">Kembali ke Detail Produk</a>
         <section class="order-panel" data-price="{{ product.harga }}">
@@ -52,6 +35,8 @@
         </section>
     </main>
 
+{% endblock %}
+{% block scripts %}
     <script>
         (function () {
             const panel = document.querySelector('.order-panel');
@@ -75,5 +60,4 @@
             perbaruiRingkasan();
         }());
     </script>
-</body>
-</html>
+{% endblock %}

@@ -1,23 +1,6 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6d66b">
-    <title>Pembayaran DP | Cantingdhurâ</title>
-    <link rel="stylesheet" href="{% static 'core/home.css' %}">
-</head>
-<body>
-    <header class="topbar">
-        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
-            <span class="brand-logo-frame">
-                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
-            </span>
-            <span class="brand-name">Cantingdhurâ</span>
-        </a>
-    </header>
-
+{% extends "core/base.html" %}
+{% block title %}Pembayaran DP | Cantingdhurâ{% endblock %}
+{% block content %}
     <main class="page-content detail-page">
         <section class="order-panel payment-panel">
             <h1 class="order-heading">Pembayaran DP</h1>
@@ -53,5 +36,4 @@
             <a class="back-home" href="{% url 'detail_pesanan' pesanan.pk %}">Kembali ke Ringkasan Pesanan</a>
         </section>
     </main>
-</body>
-</html>
+{% endblock %}

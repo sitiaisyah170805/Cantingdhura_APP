@@ -1,5 +1,8 @@
 import re
+from decimal import Decimal
 
+from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
 
@@ -50,6 +53,56 @@ def home(request):
 			"butuh_dp": jenis_tulis,
 		})
 	return render(request, "core/home.html", {"products": products})
+
+
+@staff_member_required(login_url='admin:login')
+def dashboard(request):
+	ringkasan = Pesanan.objects.aggregate(
+		jumlah=Count('pk'),
+		total=Sum('total_harga'),
+		dp=Sum('jumlah_dp'),
+	)
+	jumlah_per_status = dict(
+		Pesanan.objects.values('status')
+		.annotate(jumlah=Count('pk'))
+		.values_list('status', 'jumlah')
+	)
+	pilihan_status = list(Pesanan.STATUS_PESANAN)
+	status_tambahan = (
+		(status, status)
+		for status in jumlah_per_status
+		if status not in dict(pilihan_status)
+	)
+	pilihan_status.extend(status_tambahan)
+	jumlah_maksimal = max(jumlah_per_status.values(), default=0)
+	status_pesanan = []
+
+	for status, label in pilihan_status:
+		jumlah = jumlah_per_status.get(status, 0)
+		status_pesanan.append({
+			'label': label,
+			'jumlah': jumlah,
+			'lebar': jumlah / jumlah_maksimal * 100 if jumlah_maksimal else 0,
+		})
+
+	jumlah_pesanan = ringkasan['jumlah']
+	jumlah_selesai = jumlah_per_status.get('Selesai', 0)
+	persentase_selesai = (
+		round(jumlah_selesai / jumlah_pesanan * 100, 1)
+		if jumlah_pesanan else 0
+	)
+
+	return render(request, 'core/dashboard.html', {
+		'jumlah_pesanan': jumlah_pesanan,
+		'total_nilai_display': format_rupiah(
+			ringkasan['total'] or Decimal('0.00')
+		),
+		'total_dp_display': format_rupiah(
+			ringkasan['dp'] or Decimal('0.00')
+		),
+		'persentase_selesai': persentase_selesai,
+		'status_pesanan': status_pesanan,
+	})
 
 
 def detail_produk(request, pk):

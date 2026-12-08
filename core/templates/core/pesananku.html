@@ -1,23 +1,6 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6d66b">
-    <title>Pesananku | Cantingdhurâ</title>
-    <link rel="stylesheet" href="{% static 'core/home.css' %}">
-</head>
-<body>
-    <header class="topbar">
-        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
-            <span class="brand-logo-frame">
-                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
-            </span>
-            <span class="brand-name">Cantingdhurâ</span>
-        </a>
-    </header>
-
+{% extends "core/base.html" %}
+{% block title %}Pesananku | Cantingdhurâ{% endblock %}
+{% block content %}
     <main class="page-content detail-page tracking-page">
         <section class="order-panel">
             <h1 class="order-heading">Pesananku</h1>
@@ -61,13 +44,4 @@
         </section>
     </main>
 
-    <nav class="bottom-nav" aria-label="Menu utama">
-        <div class="bottom-nav-inner">
-            <a class="nav-item" href="{% url 'home' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3V10Z"/></svg>Beranda</a>
-            <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M10.5 6.5l1.5 4-4 1.5"/></svg>Explore</span>
-            <span class="nav-item is-current" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l2 3v15H4V6l2-3Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Pesananku</span>
-            <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</span>
-        </div>
-    </nav>
-</body>
-</html>
+{% endblock %}

@@ -499,7 +499,7 @@ input { font: inherit; }
     background: #fffdfa;
 }
 
-.bottom-nav-inner { display: grid; min-height: 67px; grid-template-columns: repeat(4, 1fr); }
+.bottom-nav-inner { display: grid; min-height: 67px; grid-template-columns: repeat(5, 1fr); }
 .nav-item { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; color: #99938b; font-size: 10px; font-weight: 500; text-decoration: none; }
 .nav-item svg { width: 20px; height: 20px; stroke-width: 1.6; }
 .nav-item.is-current { color: #dc850e; }

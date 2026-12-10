@@ -1,4 +1,8 @@
 from datetime import timedelta
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from django.test import TestCase
 from django.urls import reverse
@@ -347,3 +351,118 @@ class PesananTests(TestCase):
 		)
 		self.assertContains(cancelled_response, 'Dibatalkan')
 		self.assertNotContains(cancelled_response, 'status-timeline')
+
+
+class SegmenPelangganTests(TestCase):
+	def test_segmen_url_resolves_and_renders_three_segments(self):
+		url = reverse('segmen_pelanggan')
+		self.assertEqual(url, '/segmen/')
+
+		response = self.client.get(url)
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(response.charset, 'utf-8')
+		self.assertContains(response, 'Cantingdhurâ')
+		self.assertNotContains(response, 'CantingdhurÃ¢')
+		self.assertNotContains(response, 'Â·')
+		self.assertEqual(len(response.context['segments']), 3)
+		self.assertEqual(response.context['total_pelanggan'], 60)
+		self.assertEqual(response.context['silhouette_score'], '0,43')
+		self.assertContains(response, 'class="segment-card ', count=3)
+		self.assertContains(response, '<table class="segment-table">')
+		self.assertContains(
+			response,
+			'Data simulasi. Silhouette K=3 sebesar 0,43, di bawah target 0,5.',
+		)
+
+		expected_segments = [
+			(
+				'Pembeli Setia',
+				'15',
+				'5,93',
+				'Rp2.091.000',
+				'44,67 hari',
+				'Berikan promo loyalitas dan informasi motif batik terbaru.',
+			),
+			(
+				'Pembeli Sesekali',
+				'43',
+				'1,60',
+				'Rp847.209',
+				'126,07 hari',
+				'Berikan pengingat pembelian ulang dan promo terbatas.',
+			),
+			(
+				'Pembeli Partai Besar',
+				'2',
+				'2,50',
+				'Rp15.225.000',
+				'117,50 hari',
+				'Tawarkan harga grosir dan komunikasi langsung.',
+			),
+		]
+		for nama, jumlah, frekuensi, transaksi, recency, rekomendasi in expected_segments:
+			with self.subTest(segmen=nama):
+				self.assertContains(response, nama)
+				self.assertContains(response, jumlah)
+				self.assertContains(response, frekuensi)
+				self.assertContains(response, transaksi)
+				self.assertContains(response, recency)
+				self.assertContains(response, rekomendasi)
+
+	def test_segmen_page_reads_data_from_json_file(self):
+		sample_data = {
+			'metode': 'K-Means',
+			'jumlah_klaster': 3,
+			'silhouette_score': 0.67,
+			'keterangan': 'Data simulasi. Silhouette K=3 sebesar 0,43, di bawah target 0,5.',
+			'segmen': [
+				{
+					'nama': 'Segmen Uji JSON',
+					'jumlah_pelanggan': 10,
+					'rata_rata_frekuensi': 3.25,
+					'rata_rata_transaksi': 500000,
+					'rata_rata_recency': 12.5,
+					'rekomendasi': 'Rekomendasi uji dari file JSON.',
+				},
+			],
+		}
+		with TemporaryDirectory() as tmpdir:
+			json_path = Path(tmpdir) / 'segmen_test.json'
+			json_path.write_text(json.dumps(sample_data), encoding='utf-8')
+			with patch('core.views.SEGMEN_DATA_PATH', json_path):
+				response = self.client.get(reverse('segmen_pelanggan'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertContains(response, 'Segmen Uji JSON')
+		self.assertContains(response, '0,67')
+		self.assertContains(response, '3,25')
+		self.assertContains(response, 'Rp500.000')
+		self.assertContains(response, '12,50 hari')
+		self.assertContains(response, 'Rekomendasi uji dari file JSON.')
+		self.assertNotContains(response, 'Pembeli Setia')
+
+	def test_navigation_includes_segmen_pelanggan_link(self):
+		produk = Produk.objects.create(
+			nama='Laut Senja',
+			jenis='Batik Tulis',
+			motif='Laut Senja',
+			harga='295000',
+		)
+		segmen_url = reverse('segmen_pelanggan')
+
+		for url in (
+			reverse('home'),
+			reverse('detail_produk', kwargs={'pk': produk.pk}),
+			reverse('pesananku'),
+			segmen_url,
+		):
+			with self.subTest(url=url):
+				response = self.client.get(url)
+				self.assertEqual(response.status_code, 200)
+				self.assertContains(response, f'href="{segmen_url}"')
+				self.assertContains(response, 'Segmen Pelanggan')
+
+		segmen_response = self.client.get(segmen_url)
+		self.assertContains(segmen_response, f'href="{segmen_url}"')
+		self.assertContains(segmen_response, 'aria-current="page"')

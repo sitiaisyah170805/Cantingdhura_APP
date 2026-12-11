@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" role="img" aria-label="Placeholder foto motif Ranting Sagara">
+  <rect width="600" height="500" fill="#7c5b2d"/>
+  <g fill="none" stroke="#f5dfa4" stroke-opacity="0.32" stroke-width="5" stroke-linecap="round">
+    <path d="M70 430 C180 340 240 240 310 140 C370 60 450 50 530 70"/>
+    <path d="M180 330 C130 290 110 240 120 190"/>
+    <path d="M250 230 C320 220 380 190 430 140"/>
+    <path d="M350 100 C330 60 300 40 260 35"/>
+  </g>
+  <g fill="#f5dfa4" fill-opacity="0.26">
+    <ellipse cx="120" cy="185" rx="22" ry="12" transform="rotate(-35 120 185)"/>
+    <ellipse cx="435" cy="135" rx="24" ry="12" transform="rotate(20 435 135)"/>
+    <ellipse cx="260" cy="38" rx="20" ry="11" transform="rotate(-10 260 38)"/>
+  </g>
+  <rect x="20" y="20" width="560" height="460" rx="14" fill="none" stroke="#f5dca0" stroke-opacity="0.4" stroke-width="2.5"/>
+  <rect x="105" y="185" width="390" height="126" rx="16" fill="#2b1e0e" fill-opacity="0.82" stroke="#ffd65c" stroke-width="2"/>
+  <text x="300" y="220" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">PLACEHOLDER FOTO BATIK</text>
+  <text x="300" y="255" text-anchor="middle" fill="#fffaf0" font-family="Georgia, serif" font-size="25" font-weight="700">Motif Ranting Sagara</text>
+  <text x="300" y="287" text-anchor="middle" fill="#eadbc4" font-family="Segoe UI, Arial, sans-serif" font-size="14">Ganti dengan foto milik kelompok</text>
+</svg>

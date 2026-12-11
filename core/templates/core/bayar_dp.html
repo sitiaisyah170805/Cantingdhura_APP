@@ -3,7 +3,10 @@
 {% block content %}
     <main class="page-content detail-page">
         <section class="order-panel payment-panel">
-            <h1 class="order-heading">Pembayaran DP</h1>
+            <div class="panel-header-row">
+                <h1 class="order-heading">Pembayaran DP</h1>
+                <span class="simulation-badge">Data simulasi</span>
+            </div>
             <dl class="order-details">
                 <dt>Nomor pesanan</dt><dd>#{{ pesanan.pk }}</dd>
                 <dt>Produk</dt><dd>{{ nama_produk }}</dd>

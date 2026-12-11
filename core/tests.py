@@ -1,5 +1,7 @@
 from datetime import timedelta
+from io import StringIO
 
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -347,3 +349,48 @@ class PesananTests(TestCase):
 		)
 		self.assertContains(cancelled_response, 'Dibatalkan')
 		self.assertNotContains(cancelled_response, 'status-timeline')
+
+
+class SeedProdukAndSimulationTests(TestCase):
+	def test_home_and_detail_use_static_placeholders_and_simulation_label(self):
+		produk = Produk.objects.create(
+			nama='Laut Senja',
+			jenis='Batik Tulis',
+			motif='Laut Senja',
+			harga='295000.00',
+			deskripsi='Deskripsi contoh.',
+		)
+
+		home_response = self.client.get(reverse('home'))
+		self.assertEqual(home_response.status_code, 200)
+		self.assertContains(home_response, 'banner-batik-tulis.svg')
+		self.assertContains(home_response, 'motif-laut-senja.svg')
+		self.assertContains(home_response, 'Data simulasi')
+
+		detail_response = self.client.get(reverse('detail_produk', kwargs={'pk': produk.pk}))
+		self.assertEqual(detail_response.status_code, 200)
+		self.assertContains(detail_response, 'motif-laut-senja.svg')
+		self.assertContains(detail_response, 'Data simulasi')
+
+	def test_seed_produk_populates_complete_data_and_is_idempotent(self):
+		out = StringIO()
+		call_command('seed_produk', stdout=out)
+		call_command('seed_produk', stdout=out)
+
+		self.assertEqual(Produk.objects.count(), 8)
+		for produk in Produk.objects.all():
+			self.assertTrue(produk.motif)
+			self.assertGreater(produk.harga, 0)
+			self.assertTrue(produk.deskripsi)
+			self.assertTrue(produk.gambar)
+
+		order_count = Pesanan.objects.count()
+		self.assertGreaterEqual(order_count, 8)
+		self.assertLessEqual(order_count, 10)
+
+		statuses = set(Pesanan.objects.values_list('status', flat=True))
+		self.assertEqual(
+			statuses,
+			{'Menunggu DP', 'DP Diterima', 'Diproses', 'Selesai', 'Dibatalkan'},
+		)
+		self.assertEqual(set(Pesanan.objects.values_list('jenis', flat=True)), {'biasa', 'custom'})

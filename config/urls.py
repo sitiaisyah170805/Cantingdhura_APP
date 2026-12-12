@@ -16,7 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from core.views import bayar_dp, detail_pesanan, detail_produk, form_pesanan, home, pesananku
+from core.views import (
+    bayar_dp,
+    detail_pesanan,
+    detail_produk,
+    form_pesanan,
+    home,
+    pesananku,
+    segmen_pelanggan,
+)
 
 urlpatterns = [
     path('', home, name='home'),
@@ -26,5 +34,6 @@ urlpatterns = [
     path('pesanan/<int:pk>/', detail_pesanan, name='detail_pesanan'),
     path('pesanan/<int:pk>/bayar/', bayar_dp, name='bayar_dp'),
     path('pesananku/', pesananku, name='pesananku'),
+    path('segmen/', segmen_pelanggan, name='segmen_pelanggan'),
     path('admin/', admin.site.urls),
 ]

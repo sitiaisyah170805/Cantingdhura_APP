@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import re
 
 from django.shortcuts import get_object_or_404, redirect, render
@@ -6,6 +8,9 @@ from django.utils.text import slugify
 
 from .forms import PesananForm
 from .models import Pesanan, Produk
+
+
+SEGMEN_DATA_PATH = Path(__file__).resolve().parent / "data" / "segmen_kmeans.json"
 
 
 MOTIF_CLASSES = {
@@ -184,4 +189,43 @@ def pesananku(request):
 		'pesanan_list': pesanan_list,
 		'pesan_error': pesan_error,
 		'pesan_kosong': pesan_kosong,
+	})
+
+
+def format_decimal_id(value):
+	return f"{float(value):.2f}".replace(".", ",")
+
+
+def segmen_pelanggan(request):
+	with SEGMEN_DATA_PATH.open(encoding="utf-8") as file:
+		data = json.load(file)
+
+	raw_segments = data.get("segmen", [])
+	total_pelanggan = sum(item["jumlah_pelanggan"] for item in raw_segments)
+	raw_silhouette = data.get("silhouette_score")
+	silhouette_score = (
+		format_decimal_id(raw_silhouette) if raw_silhouette is not None else "-"
+	)
+	segments = []
+	for index, item in enumerate(raw_segments, start=1):
+		persentase = (item["jumlah_pelanggan"] / total_pelanggan * 100) if total_pelanggan else 0
+		segments.append({
+			"urutan": index,
+			"nama": item["nama"],
+			"slug": slugify(item["nama"]),
+			"jumlah_pelanggan": item["jumlah_pelanggan"],
+			"persentase_display": f"{persentase:.1f}".replace(".", ",") + "%",
+			"frekuensi_display": format_decimal_id(item["rata_rata_frekuensi"]),
+			"transaksi_display": f"Rp{format(item['rata_rata_transaksi'], ',.0f').replace(',', '.')}",
+			"recency_display": f"{format_decimal_id(item['rata_rata_recency'])} hari",
+			"rekomendasi": item["rekomendasi"],
+		})
+
+	return render(request, "core/segmen_pelanggan.html", {
+		"metode": data.get("metode", "K-Means"),
+		"jumlah_klaster": data.get("jumlah_klaster", len(segments)),
+		"silhouette_score": silhouette_score,
+		"keterangan": data.get("keterangan", ""),
+		"total_pelanggan": total_pelanggan,
+		"segments": segments,
 	})

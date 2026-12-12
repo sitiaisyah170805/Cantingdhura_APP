@@ -2,8 +2,12 @@
 {% block title %}Ringkasan Pesanan | Cantingdhurâ{% endblock %}
 {% block content %}
     <main class="page-content detail-page">
-        <section class="order-panel">
-            <h1 class="order-heading">Ringkasan Pesanan</h1>
+        <div class="order-shell">
+            <section class="order-panel">
+                <div class="panel-header-row">
+                    <h1 class="order-heading">Ringkasan Pesanan</h1>
+                    <span class="simulation-badge">Data simulasi</span>
+                </div>
             <dl class="order-details">
                 <dt>Nomor pesanan</dt><dd>#{{ pesanan.pk }}</dd>
                 <dt>Jenis pesanan</dt><dd>{{ pesanan.get_jenis_display }}</dd>
@@ -40,6 +44,7 @@
             <p class="payment-confirmed" role="status">DP sudah diterima</p>
             {% endif %}
             <a class="back-home" href="{% url 'home' %}">Kembali ke Beranda</a>
-        </section>
+            </section>
+        </div>
     </main>
 {% endblock %}

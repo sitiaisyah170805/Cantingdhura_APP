@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Placeholder foto banner Dibuat dengan Tangan">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c443b"/>
+      <stop offset="55%" stop-color="#456151"/>
+      <stop offset="100%" stop-color="#25342e"/>
+    </linearGradient>
+    <pattern id="ceplok-ornament" width="110" height="110" patternUnits="userSpaceOnUse">
+      <rect x="20" y="20" width="70" height="70" rx="14" transform="rotate(45 55 55)" fill="none" stroke="#f0d797" stroke-opacity="0.2" stroke-width="2.5"/>
+      <circle cx="55" cy="55" r="10" fill="#f0d797" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#ceplok-ornament)"/>
+  <g transform="translate(895 215)" opacity="0.28">
+    <path d="M-85 55 L45-75 C58-88 78-68 65-55 L-65 75 Z" fill="#f0d797"/>
+    <circle cx="-78" cy="68" r="14" fill="#ffd65c"/>
+    <circle cx="0" cy="0" r="118" fill="none" stroke="#f0d797" stroke-width="2.5" stroke-dasharray="8 8"/>
+  </g>
+  <g transform="translate(815 24)">
+    <rect width="360" height="58" rx="10" fill="#1b2b25" fill-opacity="0.82" stroke="#f0d797" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="180" y="25" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">PLACEHOLDER FOTO BANNER</text>
+    <text x="180" y="45" text-anchor="middle" fill="#fff6de" font-family="Segoe UI, Arial, sans-serif" font-size="12">Ganti dengan foto proses membatik milik kelompok</text>
+  </g>
+</svg>

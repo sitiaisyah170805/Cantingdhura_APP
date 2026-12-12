@@ -8,12 +8,13 @@
         </a>
         <article class="detail-product">
             <div class="detail-product-art motif--{{ motif_class }}" role="img" aria-label="Motif batik {{ product.nama }}">
-                {% if product.gambar %}
-                <img class="detail-product-image" src="{{ product.gambar }}" alt="Motif batik {{ product.nama }}">
-                {% endif %}
+                <img class="detail-product-image" src="{{ gambar_url|default:product.gambar }}" alt="Motif batik {{ product.nama }}">
             </div>
             <div class="detail-product-info">
-                <span class="dp-label">Min. DP 50%</span>
+                <div class="detail-badges">
+                    <span class="dp-label">Min. DP 50%</span>
+                    <span class="simulation-badge">Data simulasi</span>
+                </div>
                 <p class="detail-kind">{{ product.jenis }}</p>
                 <h1>{{ product.nama }}</h1>
                 <p class="detail-motif">Motif: {{ product.motif }}</p>

@@ -3,6 +3,7 @@ from pathlib import Path
 import re
 
 from django.shortcuts import get_object_or_404, redirect, render
+from django.templatetags.static import static
 from django.utils.text import slugify
 
 from .forms import PesananForm
@@ -19,7 +20,31 @@ MOTIF_CLASSES = {
 	"pucuk madura": "pucuk",
 	"bunga karapan": "bunga",
 	"gelombang pagi": "gelombang",
+	"sekar melati": "sekar",
+	"tanjung bumi": "tanjung",
 }
+
+MOTIF_IMAGES = {
+	"laut senja": "core/image/motif-laut-senja.svg",
+	"kembang pesisir": "core/image/motif-kembang-pesisir.svg",
+	"ranting sagara": "core/image/motif-ranting-sagara.svg",
+	"pucuk madura": "core/image/motif-pucuk-madura.svg",
+	"bunga karapan": "core/image/motif-bunga-karapan.svg",
+	"gelombang pagi": "core/image/motif-gelombang-pagi.svg",
+	"sekar melati": "core/image/motif-sekar-melati.svg",
+	"tanjung bumi": "core/image/motif-tanjung-bumi.svg",
+}
+DEFAULT_MOTIF_IMAGE = "core/image/placeholder-motif-batik.svg"
+
+
+def resolve_product_image(produk):
+	gambar = (produk.gambar or "").strip()
+	if gambar:
+		if gambar.startswith(("http://", "https://", "/")):
+			return gambar
+		return static(gambar)
+	motif_key = produk.motif.strip().casefold()
+	return static(MOTIF_IMAGES.get(motif_key, DEFAULT_MOTIF_IMAGE))
 
 
 def format_rupiah(amount):
@@ -50,7 +75,7 @@ def home(request):
 				slugify(produk.motif) or "default",
 			),
 			"harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
-			"gambar": produk.gambar,
+			"gambar": resolve_product_image(produk),
 			"minimal_dp": produk.minimal_dp,
 			"butuh_dp": jenis_tulis,
 		})
@@ -64,6 +89,7 @@ def detail_produk(request, pk):
 	return render(request, "core/detail_produk.html", {
 		"product": produk,
 		"motif_class": motif_class,
+		"gambar_url": resolve_product_image(produk),
 		"harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
 	})
 

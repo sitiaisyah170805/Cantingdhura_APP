@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" role="img" aria-label="Placeholder foto motif batik">
+  <rect width="600" height="500" fill="#704b2d"/>
+  <rect x="20" y="20" width="560" height="460" rx="14" fill="none" stroke="#f5dca0" stroke-opacity="0.45" stroke-width="3"/>
+  <g stroke="#f5dca0" stroke-opacity="0.28" fill="none" stroke-width="3">
+    <circle cx="300" cy="250" r="150"/>
+    <circle cx="300" cy="250" r="105"/>
+  </g>
+  <rect x="115" y="185" width="370" height="126" rx="16" fill="#2b1b0f" fill-opacity="0.82" stroke="#ffd65c" stroke-width="2"/>
+  <text x="300" y="222" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.4">PLACEHOLDER FOTO BATIK</text>
+  <text x="300" y="256" text-anchor="middle" fill="#fffaf0" font-family="Georgia, serif" font-size="24" font-weight="700">Motif Batik Madura</text>
+  <text x="300" y="288" text-anchor="middle" fill="#eadbc4" font-family="Segoe UI, Arial, sans-serif" font-size="14">Ganti dengan foto milik kelompok</text>
+</svg>

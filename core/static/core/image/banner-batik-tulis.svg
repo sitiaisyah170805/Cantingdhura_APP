@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Placeholder foto banner Batik Tulis Madura">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e311d"/>
+      <stop offset="55%" stop-color="#6e4629"/>
+      <stop offset="100%" stop-color="#362214"/>
+    </linearGradient>
+    <pattern id="parang-ornament" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 120 C35 85 85 35 120 0 M-30 90 C5 55 55 5 90 -30 M30 150 C65 115 115 65 150 30" fill="none" stroke="#e9c46a" stroke-opacity="0.22" stroke-width="5"/>
+      <circle cx="60" cy="60" r="14" fill="none" stroke="#f6dfa4" stroke-opacity="0.22" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="4" fill="#f6dfa4" fill-opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#parang-ornament)"/>
+  <g transform="translate(860 210)" opacity="0.28">
+    <circle r="135" fill="none" stroke="#f7df9c" stroke-width="3" stroke-dasharray="10 8"/>
+    <circle r="92" fill="none" stroke="#f7df9c" stroke-width="2"/>
+    <path d="M0-75 C22-35 22 35 0 75 C-22 35-22-35 0-75Z" fill="#f7df9c"/>
+    <path d="M-75 0 C-35-22 35-22 75 0 C35 22-35 22-75 0Z" fill="#f7df9c"/>
+  </g>
+  <g transform="translate(815 24)">
+    <rect width="360" height="58" rx="10" fill="#23160c" fill-opacity="0.78" stroke="#f5d57a" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="180" y="25" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">PLACEHOLDER FOTO BANNER</text>
+    <text x="180" y="45" text-anchor="middle" fill="#fff6de" font-family="Segoe UI, Arial, sans-serif" font-size="12">Ganti dengan foto Batik Tulis milik kelompok</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" role="img" aria-label="Placeholder foto motif Pucuk Madura">
+  <rect width="600" height="500" fill="#213b59"/>
+  <g fill="#e8c34e" fill-opacity="0.24" stroke="#f6e3a8" stroke-opacity="0.32" stroke-width="2">
+    <polygon points="75,450 150,290 225,450"/>
+    <polygon points="225,450 300,270 375,450"/>
+    <polygon points="375,450 450,290 525,450"/>
+    <polygon points="150,50 225,180 75,180"/>
+    <polygon points="300,50 375,190 225,190"/>
+    <polygon points="450,50 525,180 375,180"/>
+  </g>
+  <rect x="20" y="20" width="560" height="460" rx="14" fill="none" stroke="#f5dca0" stroke-opacity="0.4" stroke-width="2.5"/>
+  <rect x="105" y="185" width="390" height="126" rx="16" fill="#132236" fill-opacity="0.84" stroke="#ffd65c" stroke-width="2"/>
+  <text x="300" y="220" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">PLACEHOLDER FOTO BATIK</text>
+  <text x="300" y="255" text-anchor="middle" fill="#fffaf0" font-family="Georgia, serif" font-size="25" font-weight="700">Motif Pucuk Madura</text>
+  <text x="300" y="287" text-anchor="middle" fill="#eadbc4" font-family="Segoe UI, Arial, sans-serif" font-size="14">Ganti dengan foto milik kelompok</text>
+</svg>

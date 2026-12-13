@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Placeholder foto banner Motif Khas Pesisir">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22464a"/>
+      <stop offset="55%" stop-color="#356366"/>
+      <stop offset="100%" stop-color="#5d3b2b"/>
+    </linearGradient>
+    <pattern id="pesisir-ornament" width="140" height="90" patternUnits="userSpaceOnUse">
+      <path d="M0 45 Q35 15 70 45 T140 45" fill="none" stroke="#f4d58d" stroke-opacity="0.25" stroke-width="3.5"/>
+      <path d="M0 72 Q35 42 70 72 T140 72" fill="none" stroke="#a6d6cf" stroke-opacity="0.2" stroke-width="2.5"/>
+      <circle cx="70" cy="22" r="5" fill="#f4d58d" fill-opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#pesisir-ornament)"/>
+  <g transform="translate(890 215)" opacity="0.28">
+    <circle r="120" fill="none" stroke="#f4d58d" stroke-width="3"/>
+    <path d="M-85 20 Q-42-25 0 20 T85 20" fill="none" stroke="#f4d58d" stroke-width="6"/>
+    <path d="M-65 55 Q-32 22 0 55 T65 55" fill="none" stroke="#b9e2dc" stroke-width="4"/>
+    <circle cx="0" cy="-42" r="24" fill="#f4d58d"/>
+  </g>
+  <g transform="translate(815 24)">
+    <rect width="360" height="58" rx="10" fill="#172c2e" fill-opacity="0.82" stroke="#f4d58d" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="180" y="25" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">PLACEHOLDER FOTO BANNER</text>
+    <text x="180" y="45" text-anchor="middle" fill="#fff6de" font-family="Segoe UI, Arial, sans-serif" font-size="12">Ganti dengan foto Motif Pesisir milik kelompok</text>
+  </g>
+</svg>

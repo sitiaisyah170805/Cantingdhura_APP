@@ -3,7 +3,11 @@
 {% block content %}
     <main class="page-content detail-page tracking-page">
         <section class="order-panel">
-            <h1 class="order-heading">Pesananku</h1>
+            <div class="panel-header-row">
+                <h1 class="order-heading">Pesananku</h1>
+                <span class="simulation-badge">Data simulasi</span>
+            </div>
+            <p class="simulation-hint">Data simulasi — contoh nomor WhatsApp untuk diuji: <code>081200000001</code> s.d. <code>081200000010</code>.</p>
             <form method="get" action="{% url 'pesananku' %}" class="tracking-form">
                 <label for="nomor-whatsapp">Nomor WhatsApp</label>
                 <input

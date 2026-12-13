@@ -24,6 +24,7 @@ from core.views import (
     form_pesanan,
     home,
     pesananku,
+    segmen_pelanggan,
 )
 
 urlpatterns = [
@@ -35,5 +36,6 @@ urlpatterns = [
     path('pesanan/<int:pk>/', detail_pesanan, name='detail_pesanan'),
     path('pesanan/<int:pk>/bayar/', bayar_dp, name='bayar_dp'),
     path('pesananku/', pesananku, name='pesananku'),
+    path('segmen/', segmen_pelanggan, name='segmen_pelanggan'),
     path('admin/', admin.site.urls),
 ]

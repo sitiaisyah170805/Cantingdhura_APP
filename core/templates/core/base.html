@@ -8,6 +8,7 @@
     <title>{% block title %}Cantingdhurâ{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'core/home.css' %}">
     {% block extra_head %}{% endblock %}
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
     <header class="topbar">
@@ -21,6 +22,7 @@
             <a{% if request.resolver_match.url_name == 'home' %} class="is-current" aria-current="page"{% endif %} href="{% url 'home' %}">Beranda</a>
             <a href="{% url 'home' %}#catalog">Koleksi Batik</a>
             <a{% if request.resolver_match.url_name == 'pesananku' %} class="is-current" aria-current="page"{% endif %} href="{% url 'pesananku' %}">Pesanan</a>
+            <a{% if request.resolver_match.url_name == 'segmen_pelanggan' %} class="is-current" aria-current="page"{% endif %} href="{% url 'segmen_pelanggan' %}">Segmen Pelanggan</a>
             <a href="{% url 'home' %}#tentang-kami">Tentang Kami</a>
             {% if request.user.is_staff %}<a{% if request.resolver_match.url_name == 'dashboard' %} class="is-current" aria-current="page"{% endif %} href="{% url 'dashboard' %}">Dashboard</a>{% endif %}
         </nav>
@@ -50,8 +52,10 @@
                 <a href="{% url 'home' %}#catalog">Koleksi Batik</a>
                 <a href="{% url 'pesananku' %}">Pesananku</a>
                 {% if request.user.is_staff %}<a href="{% url 'dashboard' %}">Dashboard Pengelola</a>{% endif %}
+                <a href="{% url 'segmen_pelanggan' %}">Segmen Pelanggan</a>
             </nav>
             <p class="footer-location">Sentra Batik Klampar · Pamekasan</p>
+            <p class="footer-simulation-note">Data simulasi: seluruh katalog produk, harga, foto placeholder, dan pesanan contoh di halaman ini bersifat fiktif untuk simulasi.</p>
         </div>
     </footer>
     {% endblock %}
@@ -62,6 +66,7 @@
             <a class="nav-item" href="{% url 'home' %}#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M10.5 6.5l1.5 4-4 1.5"/></svg>Explore</a>
             <a class="nav-item{% if request.resolver_match.url_name == 'pesananku' %} is-current{% endif %}" href="{% url 'pesananku' %}"{% if request.resolver_match.url_name == 'pesananku' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l2 3v15H4V6l2-3Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Pesananku</a>
             {% if request.user.is_staff %}<a class="nav-item{% if request.resolver_match.url_name == 'dashboard' %} is-current{% endif %}" href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="M8 15v-4h3v4M14 15V8h3v7"/></svg>Dashboard</a>{% endif %}
+            <a class="nav-item{% if request.resolver_match.url_name == 'segmen_pelanggan' %} is-current{% endif %}" href="{% url 'segmen_pelanggan' %}"{% if request.resolver_match.url_name == 'segmen_pelanggan' %} aria-current="page"{% endif %} aria-label="Segmen Pelanggan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>Segmen</a>
             <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</span>
         </div>
     </nav>

@@ -1,0 +1,153 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Segmen Pelanggan | Cantingdhurâ{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'core/segmen.css' %}">
+{% endblock %}
+{% block content %}
+    <main class="page-content detail-page segment-page">
+        <a class="back-home" href="{% url 'home' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Kembali ke Beranda
+        </a>
+
+        <section class="order-panel segment-hero" aria-labelledby="segment-heading">
+            <div class="segment-hero-header">
+                <div>
+                    <p class="section-eyebrow">Analitik Pelanggan &middot; Cantingdhurâ</p>
+                    <h1 class="order-heading" id="segment-heading">Segmen Pelanggan</h1>
+                    <p class="segment-subtitle">Ringkasan pengelompokan pelanggan berdasarkan pola frekuensi pembelian, total transaksi, dan recency.</p>
+                </div>
+                <span class="segment-method-pill">K-Means &middot; K={{ jumlah_klaster }}</span>
+            </div>
+
+            <dl class="kmeans-meta-grid" aria-label="Informasi metode K-Means">
+                <div class="kmeans-meta-item">
+                    <dt>Metode</dt>
+                    <dd>{{ metode }}</dd>
+                </div>
+                <div class="kmeans-meta-item">
+                    <dt>Jumlah klaster</dt>
+                    <dd>{{ jumlah_klaster }}</dd>
+                </div>
+                <div class="kmeans-meta-item">
+                    <dt>Total pelanggan</dt>
+                    <dd>{{ total_pelanggan }}</dd>
+                </div>
+                <div class="kmeans-meta-item">
+                    <dt>Silhouette Score</dt>
+                    <dd>{{ silhouette_score }}</dd>
+                </div>
+            </dl>
+
+            <div class="segment-notice" role="note">
+                <svg class="segment-notice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v5M12 16h.01"/>
+                </svg>
+                <p><strong>Catatan:</strong> {{ keterangan }}</p>
+            </div>
+        </section>
+
+        <section class="segment-section" aria-labelledby="segment-cards-heading">
+            <div class="segment-section-header">
+                <h2 class="segment-section-title" id="segment-cards-heading">Ringkasan Klaster Pelanggan</h2>
+                <p class="segment-section-desc">Perbandingan karakteristik utama dan strategi untuk setiap segmen.</p>
+            </div>
+
+            <div class="segment-cards">
+                {% for segmen in segments %}
+                <article class="segment-card segment-card--{{ segmen.slug }}">
+                    <header class="segment-card-header">
+                        <div class="segment-card-badges">
+                            <span class="segment-cluster-tag">Klaster {{ segmen.urutan }}</span>
+                            <span class="segment-share-pill">{{ segmen.persentase_display }}</span>
+                        </div>
+                        <h3 class="segment-card-title">{{ segmen.nama }}</h3>
+                        <p class="segment-card-summary">
+                            {% if segmen.slug == 'pembeli-setia' %}
+                                Pelanggan berulang dengan frekuensi belanja tertinggi dan kunjungan terbaru yang singkat.
+                            {% elif segmen.slug == 'pembeli-sesekali' %}
+                                Kelompok pelanggan terbesar dengan frekuensi beli rendah dan jeda antar transaksi lebih lama.
+                            {% elif segmen.slug == 'pembeli-partai-besar' %}
+                                Pelanggan bernilai transaksi tinggi dengan potensi pemesanan dalam jumlah besar.
+                            {% else %}
+                                {{ segmen.rekomendasi }}
+                            {% endif %}
+                        </p>
+                    </header>
+
+                    <div class="segment-kpi">
+                        <span class="segment-kpi-label">Jumlah Pelanggan</span>
+                        <div class="segment-kpi-value">
+                            <strong>{{ segmen.jumlah_pelanggan }}</strong>
+                            <span>pelanggan ({{ segmen.persentase_display }})</span>
+                        </div>
+                    </div>
+
+                    <dl class="segment-stats" aria-label="Statistik {{ segmen.nama }}">
+                        <div class="segment-stat-row">
+                            <dt>Rata-rata frekuensi pembelian</dt>
+                            <dd>{{ segmen.frekuensi_display }}</dd>
+                        </div>
+                        <div class="segment-stat-row">
+                            <dt>Rata-rata total transaksi</dt>
+                            <dd>{{ segmen.transaksi_display }}</dd>
+                        </div>
+                        <div class="segment-stat-row">
+                            <dt>Rata-rata recency</dt>
+                            <dd>{{ segmen.recency_display }}</dd>
+                        </div>
+                    </dl>
+
+                    <div class="segment-strategy">
+                        <span class="segment-strategy-label">Rekomendasi Strategi</span>
+                        <p>{{ segmen.rekomendasi }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="order-panel segment-table-panel" aria-labelledby="segment-table-heading">
+            <div class="segment-section-header">
+                <h2 class="segment-section-title" id="segment-table-heading">Tabel Data Segmen Pelanggan</h2>
+                <p class="segment-section-desc">Ringkasan metrik dan rekomendasi strategi setiap klaster pelanggan.</p>
+            </div>
+            <div class="segment-table-wrap">
+                <table class="segment-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-no">No.</th>
+                            <th scope="col" class="col-nama">Nama Segmen</th>
+                            <th scope="col" class="col-num">Jumlah Pelanggan</th>
+                            <th scope="col" class="col-num">Rata-rata Frekuensi</th>
+                            <th scope="col" class="col-num">Rata-rata Transaksi</th>
+                            <th scope="col" class="col-num">Rata-rata Recency</th>
+                            <th scope="col" class="col-rec">Rekomendasi Strategi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for segmen in segments %}
+                        <tr>
+                            <td class="col-no">{{ segmen.urutan }}</td>
+                            <th scope="row" class="col-nama">
+                                <span class="segment-name-cell">
+                                    <span class="segment-dot segment-dot--{{ segmen.slug }}" aria-hidden="true"></span>
+                                    {{ segmen.nama }}
+                                </span>
+                            </th>
+                            <td class="col-num">{{ segmen.jumlah_pelanggan }}</td>
+                            <td class="col-num">{{ segmen.frekuensi_display }}</td>
+                            <td class="col-num">{{ segmen.transaksi_display }}</td>
+                            <td class="col-num">{{ segmen.recency_display }}</td>
+                            <td class="col-rec">{{ segmen.rekomendasi }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+{% endblock %}

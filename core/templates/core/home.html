@@ -1,64 +1,37 @@
+{% extends "core/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6d66b">
-    <title>Cantingdhurâ | Katalog Batik</title>
-    <link rel="stylesheet" href="{% static 'core/home.css' %}">
-</head>
-<body>
-    <header class="topbar">
-        <a class="brand" href="/" aria-label="Cantingdhurâ, Beranda">
-            <span class="brand-logo-frame">
-                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
-            </span>
-            <span class="brand-name">Cantingdhurâ</span>
-        </a>
-        <div class="header-actions" aria-label="Menu cepat">
-            <span class="header-icon" role="img" aria-label="Keranjang">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
-            </span>
-            <span class="header-icon" role="img" aria-label="Chat">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H9l-5 3v-15Z"/></svg>
-            </span>
-        </div>
-    </header>
+{% block title %}Koleksi Batik | Cantingdhurâ{% endblock %}
+{% block content %}
+    <main class="page-content home-page">
 
-    <main class="page-content">
-        <section class="greeting" aria-labelledby="page-title">
-            <p>Selamat Pagi,</p>
-            <h1 id="page-title">eksplor batik klampar</h1>
-        </section>
-
-        <section class="catalog" aria-label="Katalog produk batik">
+        <section class="catalog" id="catalog" aria-label="Katalog produk batik">
             <div class="catalog-tools">
                 <section class="catalog-carousel" id="catalog-carousel" role="region" aria-roledescription="carousel" aria-label="Pilihan batik Madura" tabindex="0">
                     <div class="carousel-viewport">
                         <article class="carousel-slide carousel-slide--tulis is-active" role="group" aria-roledescription="slide" aria-label="1 dari 4" aria-labelledby="banner-title-1">
-                            <img class="carousel-slide-image" src="{% static 'core/images/banner-1.jpg' %}" alt="Motif batik tulis Madura" onerror="this.hidden = true">
+                            <img class="carousel-slide-image" src="{% static 'core/image/banner-batik-tulis.svg' %}" alt="Placeholder foto Batik Tulis Madura">
                             <div class="carousel-slide-content">
                                 <h2 id="banner-title-1">Batik Tulis Madura</h2>
                                 <p>Batik Klampar menyimpan keindahan tradisi dalam setiap goresan.</p>
+                                <a class="hero-cta" href="#catalog">Lihat Koleksi</a>
                             </div>
                         </article>
                         <article class="carousel-slide carousel-slide--pesisir" role="group" aria-roledescription="slide" aria-label="2 dari 4" aria-labelledby="banner-title-2" aria-hidden="true">
-                            <img class="carousel-slide-image" src="{% static 'core/images/banner-2.jpg' %}" alt="Motif batik pesisir Madura" loading="lazy" onerror="this.hidden = true">
+                            <img class="carousel-slide-image" src="{% static 'core/image/banner-motif-pesisir.svg' %}" alt="Placeholder foto Motif Khas Pesisir">
                             <div class="carousel-slide-content">
                                 <h2 id="banner-title-2">Motif Khas Pesisir</h2>
                                 <p>Motif yang lahir dari laut dan kehidupan pesisir Madura.</p>
                             </div>
                         </article>
                         <article class="carousel-slide carousel-slide--tangan" role="group" aria-roledescription="slide" aria-label="3 dari 4" aria-labelledby="banner-title-3" aria-hidden="true">
-                            <img class="carousel-slide-image" src="{% static 'core/images/banner-3.jpg' %}" alt="Motif batik Madura buatan tangan" loading="lazy" onerror="this.hidden = true">
+                            <img class="carousel-slide-image" src="{% static 'core/image/banner-dibuat-tangan.svg' %}" alt="Placeholder foto Dibuat dengan Tangan">
                             <div class="carousel-slide-content">
                                 <h2 id="banner-title-3">Dibuat dengan Tangan</h2>
                                 <p>Setiap lembar dikerjakan pengrajin dengan canting dan sabar.</p>
                             </div>
                         </article>
                         <article class="carousel-slide carousel-slide--custom" role="group" aria-roledescription="slide" aria-label="4 dari 4" aria-labelledby="banner-title-4" aria-hidden="true">
-                            <img class="carousel-slide-image" src="{% static 'core/images/banner-4.jpg' %}" alt="Motif custom batik tulis Madura" loading="lazy" onerror="this.hidden = true">
+                            <img class="carousel-slide-image" src="{% static 'core/image/banner-pesan-custom.svg' %}" alt="Placeholder foto Pesan Custom">
                             <div class="carousel-slide-content">
                                 <h2 id="banner-title-4">Pesan Custom</h2>
                                 <p>Ceritakan motif impianmu, bayar DP 50% untuk batik tulis.</p>
@@ -90,8 +63,18 @@
                     <button class="category-button" type="button" data-filter="cap" aria-pressed="false">Cap &amp; Kombinasi</button>
                 </div>
             </div>
+            <section class="service-highlights" aria-label="Informasi layanan">
+                <article><span class="service-icon" aria-hidden="true">01</span><div><h2>Pemesanan</h2><p>Pilih produk atau ajukan pesanan custom.</p></div></article>
+                <article><span class="service-icon" aria-hidden="true">02</span><div><h2>Pembayaran</h2><p>Rincian DP dan total tersedia sebelum pembayaran.</p></div></article>
+                <article><span class="service-icon" aria-hidden="true">03</span><div><h2>Pengiriman</h2><p>Alamat dicatat saat mengisi formulir pesanan.</p></div></article>
+                <article><span class="service-icon" aria-hidden="true">04</span><div><h2>Layanan</h2><p>Lacak perkembangan pesanan melalui Pesananku.</p></div></article>
+            </section>
             <div class="catalog-heading">
-                <h2>Motif pilihan</h2>
+                <div>
+                    <p class="section-eyebrow">Batik Klampar · Pamekasan</p>
+                    <h1>Koleksi Batik Kami</h1>
+                </div>
+                <span class="simulation-badge">Data simulasi</span>
             </div>
 
             <div class="product-grid" id="product-grid">
@@ -118,15 +101,8 @@
         </section>
     </main>
 
-    <nav class="bottom-nav" aria-label="Menu utama">
-        <div class="bottom-nav-inner">
-            <span class="nav-item is-current" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3V10Z"/></svg>Beranda</span>
-            <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M10.5 6.5l1.5 4-4 1.5"/></svg>Explore</span>
-            <a class="nav-item" href="{% url 'pesananku' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l2 3v15H4V6l2-3Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Pesananku</a>
-            <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</span>
-        </div>
-    </nav>
-
+{% endblock %}
+{% block scripts %}
     <script>
         // Pencarian dan filter hanya menyaring kartu yang sudah tampil.
         const searchInput = document.querySelector('#product-search');
@@ -283,5 +259,4 @@
 
         updateCarouselTimer();
     </script>
-</body>
-</html>
+{% endblock %}

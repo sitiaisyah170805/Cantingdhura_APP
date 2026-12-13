@@ -1,7 +1,5 @@
-
 from django.contrib import admin
 from django.urls import path
-
 from core.views import (
     bayar_dp,
     detail_pesanan,
@@ -10,6 +8,7 @@ from core.views import (
     home,
     pesananku,
     rekomendasi_harga,
+    segmen_pelanggan,
 )
 
 urlpatterns = [
@@ -20,8 +19,7 @@ urlpatterns = [
     path('pesanan/<int:pk>/', detail_pesanan, name='detail_pesanan'),
     path('pesanan/<int:pk>/bayar/', bayar_dp, name='bayar_dp'),
     path('pesananku/', pesananku, name='pesananku'),
-
     path('rekomendasi-harga/', rekomendasi_harga, name='rekomendasi_harga'),
-
+    path('segmen/', segmen_pelanggan, name='segmen_pelanggan'),
     path('admin/', admin.site.urls),
 ]

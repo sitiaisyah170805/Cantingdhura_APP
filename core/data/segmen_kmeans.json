@@ -1,0 +1,33 @@
+{
+  "metode": "K-Means",
+  "jumlah_klaster": 3,
+  "silhouette_score": 0.43,
+  "target_silhouette": 0.5,
+  "keterangan": "Data simulasi. Silhouette K=3 sebesar 0,43, di bawah target 0,5.",
+  "segmen": [
+    {
+      "nama": "Pembeli Setia",
+      "jumlah_pelanggan": 15,
+      "rata_rata_frekuensi": 5.93,
+      "rata_rata_transaksi": 2091000,
+      "rata_rata_recency": 44.67,
+      "rekomendasi": "Berikan promo loyalitas dan informasi motif batik terbaru."
+    },
+    {
+      "nama": "Pembeli Sesekali",
+      "jumlah_pelanggan": 43,
+      "rata_rata_frekuensi": 1.6,
+      "rata_rata_transaksi": 847209,
+      "rata_rata_recency": 126.07,
+      "rekomendasi": "Berikan pengingat pembelian ulang dan promo terbatas."
+    },
+    {
+      "nama": "Pembeli Partai Besar",
+      "jumlah_pelanggan": 2,
+      "rata_rata_frekuensi": 2.5,
+      "rata_rata_transaksi": 15225000,
+      "rata_rata_recency": 117.5,
+      "rekomendasi": "Tawarkan harga grosir dan komunikasi langsung."
+    }
+  ]
+}

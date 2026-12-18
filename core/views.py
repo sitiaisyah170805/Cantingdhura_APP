@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 import re
@@ -37,6 +38,7 @@ MOTIF_IMAGES = {
     "sekar melati": "core/image/motif-sekar-melati.svg",
     "tanjung bumi": "core/image/motif-tanjung-bumi.svg",
 }
+
 DEFAULT_MOTIF_IMAGE = "core/image/placeholder-motif-batik.svg"
 
 
@@ -46,6 +48,7 @@ def resolve_product_image(produk):
         if gambar.startswith(("http://", "https://", "/")):
             return gambar
         return static(gambar)
+
     motif_key = produk.motif.strip().casefold()
     return static(MOTIF_IMAGES.get(motif_key, DEFAULT_MOTIF_IMAGE))
 
@@ -65,8 +68,10 @@ def normalize_nomor_whatsapp(value):
 
 def home(request):
     products = []
+
     for produk in Produk.objects.all():
         jenis_tulis = produk.jenis == "Batik Tulis"
+
         products.append({
             "id": produk.pk,
             "nama": produk.nama,
@@ -82,6 +87,7 @@ def home(request):
             "minimal_dp": produk.minimal_dp,
             "butuh_dp": jenis_tulis,
         })
+
     return render(request, "core/home.html", {"products": products})
 
 
@@ -153,7 +159,11 @@ def dashboard(request):
 def detail_produk(request, pk):
     produk = get_object_or_404(Produk, pk=pk)
     motif_key = produk.motif.strip().casefold()
-    motif_class = MOTIF_CLASSES.get(motif_key, slugify(produk.motif) or "default")
+    motif_class = MOTIF_CLASSES.get(
+        motif_key,
+        slugify(produk.motif) or "default",
+    )
+
     return render(request, "core/detail_produk.html", {
         "product": produk,
         "motif_class": motif_class,
@@ -164,6 +174,7 @@ def detail_produk(request, pk):
 
 def form_pesanan(request, pk, jenis):
     produk = get_object_or_404(Produk, pk=pk)
+
     if jenis not in ('biasa', 'custom'):
         raise ValueError(f'Jenis pesanan tidak dikenal: {jenis}')
 
@@ -172,6 +183,7 @@ def form_pesanan(request, pk, jenis):
         produk=produk,
         jenis=jenis,
     )
+
     if request.method == 'POST' and form.is_valid():
         pesanan = form.save()
         return redirect('detail_pesanan', pk=pesanan.pk)
@@ -188,8 +200,10 @@ def detail_pesanan(request, pk):
     pesanan = get_object_or_404(Pesanan, pk=pk)
     status_tahapan = ('Menunggu DP', 'DP Diterima', 'Diproses', 'Selesai')
     status_steps = []
+
     if pesanan.status in status_tahapan:
         current_step = status_tahapan.index(pesanan.status)
+
         status_steps = [
             {
                 'label': label,
@@ -199,6 +213,7 @@ def detail_pesanan(request, pk):
             }
             for index, label in enumerate(status_tahapan)
         ]
+
     return render(request, 'core/detail_pesanan.html', {
         'pesanan': pesanan,
         'total_display': format_rupiah(pesanan.total_harga),
@@ -209,13 +224,16 @@ def detail_pesanan(request, pk):
 
 def bayar_dp(request, pk):
     pesanan = get_object_or_404(Pesanan, pk=pk)
+
     if request.method == 'POST':
         updated = Pesanan.objects.filter(
             pk=pk,
             status='Menunggu DP',
         ).update(status='DP Diterima')
+
         if updated:
             return redirect('detail_pesanan', pk=pk)
+
         pesanan.refresh_from_db()
 
     return render(request, 'core/bayar_dp.html', {
@@ -236,10 +254,12 @@ def pesananku(request):
 
     if sudah_mencari:
         nomor_dicari = normalize_nomor_whatsapp(nomor_input)
+
         if not nomor_dicari:
             pesan_error = 'Nomor WhatsApp wajib diisi.'
         else:
             pesanan_list = []
+
             for pesanan in Pesanan.objects.select_related('produk').order_by(
                 '-dibuat_pada',
                 '-pk',
@@ -250,6 +270,7 @@ def pesananku(request):
                         'total_display': format_rupiah(pesanan.total_harga),
                         'dp_display': format_rupiah(pesanan.jumlah_dp),
                     })
+
             pesan_kosong = not pesanan_list
 
     return render(request, 'core/pesananku.html', {
@@ -263,7 +284,61 @@ def pesananku(request):
 
 @staff_member_required(login_url='admin:login')
 def rekomendasi_harga(request):
-    return render(request, "core/rekomendasi_harga.html")
+    saw_data_path = (
+        Path(__file__).resolve().parent
+        / "data"
+        / "saw_rekomendasi.json"
+    )
+
+    with saw_data_path.open(encoding="utf-8") as file:
+        data = json.load(file)
+
+    kriteria = data["kriteria"]
+    alternatif = data["alternatif"]
+    hasil = []
+
+    for alternatif_data in alternatif:
+        skor = 0
+
+        for kriteria_data in kriteria:
+            kode = kriteria_data["kode"]
+            nilai = alternatif_data["nilai"][kode]
+
+            semua_nilai = [
+                item["nilai"][kode]
+                for item in alternatif
+            ]
+
+            if kriteria_data["jenis"] == "benefit":
+                nilai_normalisasi = nilai / max(semua_nilai)
+            else:
+                nilai_normalisasi = min(semua_nilai) / nilai
+
+            skor += kriteria_data["bobot"] * nilai_normalisasi
+
+        kategori = (
+            "Atas" if skor >= 0.80
+            else "Menengah" if skor >= 0.65
+            else "Dasar"
+        )
+
+        hasil.append({
+            "nama": alternatif_data["nama"],
+            "skor": round(skor, 3),
+            "kategori": kategori,
+        })
+
+    hasil.sort(key=lambda item: item["skor"], reverse=True)
+
+    return render(
+        request,
+        "core/rekomendasi_harga.html",
+        {
+            "hasil": hasil,
+            "kriteria": kriteria,
+            "keterangan": data["keterangan"],
+        },
+    )
 
 
 def format_decimal_id(value):
@@ -275,14 +350,24 @@ def segmen_pelanggan(request):
         data = json.load(file)
 
     raw_segments = data.get("segmen", [])
-    total_pelanggan = sum(item["jumlah_pelanggan"] for item in raw_segments)
+    total_pelanggan = sum(
+        item["jumlah_pelanggan"] for item in raw_segments
+    )
+
     raw_silhouette = data.get("silhouette_score")
     silhouette_score = (
-        format_decimal_id(raw_silhouette) if raw_silhouette is not None else "-"
+        format_decimal_id(raw_silhouette)
+        if raw_silhouette is not None else "-"
     )
+
     segments = []
+
     for index, item in enumerate(raw_segments, start=1):
-        persentase = (item["jumlah_pelanggan"] / total_pelanggan * 100) if total_pelanggan else 0
+        persentase = (
+            item["jumlah_pelanggan"] / total_pelanggan * 100
+            if total_pelanggan else 0
+        )
+
         segments.append({
             "urutan": index,
             "nama": item["nama"],

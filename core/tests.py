@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
@@ -522,3 +523,69 @@ class SeedProdukAndSimulationTests(TestCase):
             set(Pesanan.objects.values_list('jenis', flat=True)),
             {'biasa', 'custom'},
         )
+
+
+class PembayaranDibatalkanTests(TestCase):
+	def setUp(self):
+		self.produk = Produk.objects.create(
+			nama="Laut Senja",
+			jenis="Batik Tulis",
+			motif="Laut Senja",
+			harga="295000",
+		)
+
+	def _pesanan(self, status):
+		return Pesanan.objects.create(
+			produk=self.produk,
+			jenis="biasa",
+			nama_pemesan="Contoh Uji",
+			nomor_whatsapp="081200000099",
+			alamat="Alamat simulasi",
+			jumlah=1,
+			status=status,
+		)
+
+	def test_cancelled_order_shows_payment_unavailable_message(self):
+		pesanan = self._pesanan("Dibatalkan")
+
+		response = self.client.get(reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+
+		self.assertContains(response, "Pesanan dibatalkan")
+		self.assertNotContains(response, "DP sudah diterima")
+		self.assertNotContains(response, "Saya Sudah Bayar")
+
+	def test_post_does_not_change_cancelled_order_status(self):
+		pesanan = self._pesanan("Dibatalkan")
+
+		self.client.post(reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+
+		pesanan.refresh_from_db()
+		self.assertEqual(pesanan.status, "Dibatalkan")
+
+	def test_pending_order_still_shows_payment_button(self):
+		pesanan = self._pesanan("Menunggu DP")
+
+		response = self.client.get(reverse('bayar_dp', kwargs={'pk': pesanan.pk}))
+
+		self.assertContains(response, "Saya Sudah Bayar")
+
+
+class RekomendasiHargaAksesTests(TestCase):
+	def test_recommendation_page_redirects_anonymous_user_to_admin_login(self):
+		response = self.client.get(reverse('rekomendasi_harga'))
+
+		self.assertEqual(response.status_code, 302)
+		self.assertIn("/admin/login/", response["Location"])
+
+	def test_staff_user_can_view_recommendation_page(self):
+		User.objects.create_user(
+			"staf_uji",
+			password="kata-sandi-uji",
+			is_staff=True,
+		)
+		self.client.login(username="staf_uji", password="kata-sandi-uji")
+
+		response = self.client.get(reverse('rekomendasi_harga'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertContains(response, "Rekomendasi Harga Batik")

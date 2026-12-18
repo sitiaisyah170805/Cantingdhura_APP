@@ -28,7 +28,9 @@
                 <span class="qris-label">QRIS Simulasi</span>
             </div>
 
-            {% if dp_sudah_diterima %}
+            {% if dp_dibatalkan %}
+            <p class="payment-confirmed" role="status">Pesanan dibatalkan, pembayaran tidak dapat dilakukan</p>
+            {% elif dp_sudah_diterima %}
             <p class="payment-confirmed" role="status">DP sudah diterima</p>
             {% else %}
             <form method="post" class="payment-form">

@@ -92,6 +92,15 @@ def dashboard(request):
 		total=Sum('total_harga'),
 		dp=Sum('jumlah_dp'),
 	)
+	motif_terlaris = (
+		Pesanan.objects
+		.filter(produk__isnull=False)
+		.exclude(status='Dibatalkan')
+		.values('produk__motif')
+		.annotate(total=Sum('jumlah'))
+		.order_by('-total', 'produk__motif')
+		.first()
+	)
 	jumlah_per_status = dict(
 		Pesanan.objects.values('status')
 		.annotate(jumlah=Count('pk'))
@@ -132,6 +141,12 @@ def dashboard(request):
 		),
 		'persentase_selesai': persentase_selesai,
 		'status_pesanan': status_pesanan,
+		'nama_motif_terlaris': (
+			motif_terlaris['produk__motif'] if motif_terlaris else '-'
+		),
+		'jumlah_lembar_terlaris': (
+			motif_terlaris['total'] if motif_terlaris else 0
+		),
 	})
 
 

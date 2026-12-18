@@ -70,6 +70,17 @@ class DashboardTests(TestCase):
 			status=status,
 		)
 
+	def buat_pesanan_motif(self, produk, jumlah, status='Diproses'):
+		return Pesanan.objects.create(
+			produk=produk,
+			jenis='biasa',
+			nama_pemesan='Pemesan Simulasi',
+			nomor_whatsapp='081234567890',
+			alamat='Alamat Simulasi',
+			jumlah=jumlah,
+			status=status,
+		)
+
 	def test_dashboard_requires_staff_access(self):
 		url = reverse('dashboard')
 
@@ -116,9 +127,77 @@ class DashboardTests(TestCase):
 				'Dibatalkan': 0,
 			},
 		)
+		self.assertEqual(response.context['nama_motif_terlaris'], '-')
+		self.assertEqual(response.context['jumlah_lembar_terlaris'], 0)
 		self.assertContains(response, 'Data simulasi')
 		self.assertContains(response, 'Jumlah pesanan per status')
 		self.assertContains(response, reverse('dashboard'))
+
+	def test_dashboard_shows_most_ordered_motif_by_sheet_count(self):
+		alpha = Produk.objects.create(
+			nama='Motif Alpha',
+			jenis='Batik Tulis',
+			motif='Motif Alpha',
+			harga=100000,
+		)
+		zeta = Produk.objects.create(
+			nama='Motif Zeta',
+			jenis='Batik Tulis',
+			motif='Motif Zeta',
+			harga=100000,
+		)
+		beta = Produk.objects.create(
+			nama='Motif Beta',
+			jenis='Batik Tulis',
+			motif='Motif Beta',
+			harga=100000,
+		)
+		self.buat_pesanan_motif(alpha, 9)
+		self.buat_pesanan_motif(zeta, 6)
+		self.buat_pesanan_motif(zeta, 3)
+		for _ in range(3):
+			self.buat_pesanan_motif(beta, 2)
+		self.buat_pesanan_motif(alpha, 100, status='Dibatalkan')
+		self.buat_pesanan('Diproses', 100000, 50000)
+
+		user = User.objects.create_user(
+			username='pengelola-motif',
+			password='password-simulasi',
+			is_staff=True,
+		)
+		self.client.force_login(user)
+
+		response = self.client.get(reverse('dashboard'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(response.context['nama_motif_terlaris'], 'Motif Alpha')
+		self.assertEqual(response.context['jumlah_lembar_terlaris'], 9)
+		self.assertContains(response, 'Motif Terlaris')
+		self.assertContains(response, '9 (lembar)')
+
+	def test_dashboard_uses_fallback_when_no_orders_qualify_for_a_motif(self):
+		produk = Produk.objects.create(
+			nama='Motif Batal',
+			jenis='Batik Tulis',
+			motif='Motif Batal',
+			harga=100000,
+		)
+		self.buat_pesanan_motif(produk, 8, status='Dibatalkan')
+		self.buat_pesanan('Diproses', 100000, 50000)
+		user = User.objects.create_user(
+			username='pengelola-tanpa-motif',
+			password='password-simulasi',
+			is_staff=True,
+		)
+		self.client.force_login(user)
+
+		response = self.client.get(reverse('dashboard'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(response.context['nama_motif_terlaris'], '-')
+		self.assertEqual(response.context['jumlah_lembar_terlaris'], 0)
+		self.assertContains(response, '-')
+		self.assertContains(response, '0 (lembar)')
 
 	def test_dashboard_handles_empty_order_table(self):
 		user = User.objects.create_user(

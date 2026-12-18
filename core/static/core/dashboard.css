@@ -23,6 +23,7 @@
 .dashboard-card { min-width: 0; padding: 16px; border: 1px solid #eadfcf; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px #4c38100d; }
 .dashboard-kpis h2 { margin: 0; color: #756451; font-size: 12px; font-weight: 600; }
 .dashboard-value { margin: 12px 0 0; color: var(--brown); font-size: clamp(18px, 5vw, 25px); font-weight: 700; overflow-wrap: anywhere; }
+.dashboard-unit { margin: 6px 0 0; color: #766b5d; font-size: 12px; }
 .status-panel { margin-top: 14px; }
 .status-panel-heading { align-items: flex-start; margin-bottom: 18px; }
 .status-panel-heading h2 { margin: 0; color: var(--brown); font-size: 17px; }
@@ -36,7 +37,7 @@
 @media (min-width: 700px) {
     .dashboard-page { padding-top: 34px; }
     .dashboard-heading h1 { font-size: 30px; }
-    .dashboard-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .dashboard-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .dashboard-card { padding: 20px; }
     .status-panel { margin-top: 18px; }
 }

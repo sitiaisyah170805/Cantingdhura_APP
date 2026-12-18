@@ -222,7 +222,8 @@ def bayar_dp(request, pk):
         'pesanan': pesanan,
         'nama_produk': pesanan.produk.nama if pesanan.produk else 'Pesanan custom',
         'dp_display': format_rupiah(pesanan.jumlah_dp),
-        'dp_sudah_diterima': pesanan.status != 'Menunggu DP',
+        'dp_dibatalkan': pesanan.status == 'Dibatalkan',
+        'dp_sudah_diterima': pesanan.status not in ('Menunggu DP', 'Dibatalkan'),
     })
 
 
@@ -260,6 +261,7 @@ def pesananku(request):
     })
 
 
+@staff_member_required(login_url='admin:login')
 def rekomendasi_harga(request):
     return render(request, "core/rekomendasi_harga.html")
 

@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django.contrib.auth.models import User
 import json
 from io import StringIO
 from pathlib import Path
@@ -54,6 +55,166 @@ class HomePageTests(TestCase):
 		updated_response = self.client.get('/')
 		self.assertContains(updated_response, 'Laut Senja Diperbarui')
 		self.assertNotContains(updated_response, 'data-search="laut senja batik tulis laut senja"')
+
+
+class DashboardTests(TestCase):
+	def buat_pesanan(self, status, total, dp):
+		return Pesanan.objects.create(
+			produk=None,
+			jenis='custom',
+			nama_pemesan='Pemesan Simulasi',
+			nomor_whatsapp='081234567890',
+			alamat='Alamat Simulasi',
+			jumlah=1,
+			total_harga=total,
+			jumlah_dp=dp,
+			status=status,
+		)
+
+	def buat_pesanan_motif(self, produk, jumlah, status='Diproses'):
+		return Pesanan.objects.create(
+			produk=produk,
+			jenis='biasa',
+			nama_pemesan='Pemesan Simulasi',
+			nomor_whatsapp='081234567890',
+			alamat='Alamat Simulasi',
+			jumlah=jumlah,
+			status=status,
+		)
+
+	def test_dashboard_requires_staff_access(self):
+		url = reverse('dashboard')
+
+		anonymous_response = self.client.get(url)
+		self.assertEqual(anonymous_response.status_code, 302)
+		self.assertIn('/admin/login/', anonymous_response.url)
+
+		user = User.objects.create_user(
+			username='pembeli',
+			password='password-simulasi',
+		)
+		self.client.force_login(user)
+		non_staff_response = self.client.get(url)
+		self.assertEqual(non_staff_response.status_code, 302)
+		self.assertIn('/admin/login/', non_staff_response.url)
+
+	def test_dashboard_shows_database_kpis_and_status_chart_for_staff(self):
+		self.buat_pesanan('Menunggu DP', 100000, 50000)
+		self.buat_pesanan('DP Diterima', 200000, 100000)
+		self.buat_pesanan('Diproses', 300000, 150000)
+		self.buat_pesanan('Selesai', 400000, 200000)
+		self.buat_pesanan('Selesai', 500000, 250000)
+		user = User.objects.create_user(
+			username='pengelola',
+			password='password-simulasi',
+			is_staff=True,
+		)
+		self.client.force_login(user)
+
+		response = self.client.get(reverse('dashboard'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(response.context['jumlah_pesanan'], 5)
+		self.assertEqual(response.context['total_nilai_display'], 'Rp 1.500.000')
+		self.assertEqual(response.context['total_dp_display'], 'Rp 750.000')
+		self.assertEqual(response.context['persentase_selesai'], 40.0)
+		self.assertEqual(
+			{item['label']: item['jumlah'] for item in response.context['status_pesanan']},
+			{
+				'Menunggu DP': 1,
+				'DP Diterima': 1,
+				'Diproses': 1,
+				'Selesai': 2,
+				'Dibatalkan': 0,
+			},
+		)
+		self.assertEqual(response.context['nama_motif_terlaris'], '-')
+		self.assertEqual(response.context['jumlah_lembar_terlaris'], 0)
+		self.assertContains(response, 'Data simulasi')
+		self.assertContains(response, 'Jumlah pesanan per status')
+		self.assertContains(response, reverse('dashboard'))
+
+	def test_dashboard_shows_most_ordered_motif_by_sheet_count(self):
+		alpha = Produk.objects.create(
+			nama='Motif Alpha',
+			jenis='Batik Tulis',
+			motif='Motif Alpha',
+			harga=100000,
+		)
+		zeta = Produk.objects.create(
+			nama='Motif Zeta',
+			jenis='Batik Tulis',
+			motif='Motif Zeta',
+			harga=100000,
+		)
+		beta = Produk.objects.create(
+			nama='Motif Beta',
+			jenis='Batik Tulis',
+			motif='Motif Beta',
+			harga=100000,
+		)
+		self.buat_pesanan_motif(alpha, 9)
+		self.buat_pesanan_motif(zeta, 6)
+		self.buat_pesanan_motif(zeta, 3)
+		for _ in range(3):
+			self.buat_pesanan_motif(beta, 2)
+		self.buat_pesanan_motif(alpha, 100, status='Dibatalkan')
+		self.buat_pesanan('Diproses', 100000, 50000)
+
+		user = User.objects.create_user(
+			username='pengelola-motif',
+			password='password-simulasi',
+			is_staff=True,
+		)
+		self.client.force_login(user)
+
+		response = self.client.get(reverse('dashboard'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(response.context['nama_motif_terlaris'], 'Motif Alpha')
+		self.assertEqual(response.context['jumlah_lembar_terlaris'], 9)
+		self.assertContains(response, 'Motif Terlaris')
+		self.assertContains(response, '9 (lembar)')
+
+	def test_dashboard_uses_fallback_when_no_orders_qualify_for_a_motif(self):
+		produk = Produk.objects.create(
+			nama='Motif Batal',
+			jenis='Batik Tulis',
+			motif='Motif Batal',
+			harga=100000,
+		)
+		self.buat_pesanan_motif(produk, 8, status='Dibatalkan')
+		self.buat_pesanan('Diproses', 100000, 50000)
+		user = User.objects.create_user(
+			username='pengelola-tanpa-motif',
+			password='password-simulasi',
+			is_staff=True,
+		)
+		self.client.force_login(user)
+
+		response = self.client.get(reverse('dashboard'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(response.context['nama_motif_terlaris'], '-')
+		self.assertEqual(response.context['jumlah_lembar_terlaris'], 0)
+		self.assertContains(response, '-')
+		self.assertContains(response, '0 (lembar)')
+
+	def test_dashboard_handles_empty_order_table(self):
+		user = User.objects.create_user(
+			username='pengelola-kosong',
+			password='password-simulasi',
+			is_staff=True,
+		)
+		self.client.force_login(user)
+
+		response = self.client.get(reverse('dashboard'))
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(response.context['jumlah_pesanan'], 0)
+		self.assertEqual(response.context['total_nilai_display'], 'Rp 0')
+		self.assertEqual(response.context['total_dp_display'], 'Rp 0')
+		self.assertEqual(response.context['persentase_selesai'], 0)
 
 
 class ProductDetailTests(TestCase):

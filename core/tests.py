@@ -370,39 +370,50 @@ class SegmenPelangganTests(TestCase):
         self.assertNotContains(response, 'CantingdhurÃ¢')
         self.assertNotContains(response, 'Â·')
         self.assertEqual(len(response.context['segments']), 3)
+        self.assertEqual(response.context['jumlah_klaster'], 3)
         self.assertEqual(response.context['total_pelanggan'], 60)
-        self.assertEqual(response.context['silhouette_score'], '0,43')
+        self.assertEqual(response.context['silhouette_score'], '0,66')
+        self.assertContains(response, '0,66')
         self.assertContains(response, 'class="segment-card ', count=3)
         self.assertContains(response, '<table class="segment-table">')
         self.assertContains(
             response,
-            'Data simulasi. Silhouette K=3 sebesar 0,43, di bawah target 0,5.',
+            'Hasil K-Means K=3 menggunakan StandardScaler dengan tiga fitur (Frekuensi, Total_Nilai, Recency), berdasarkan dataset simulasi eksperimen 60 pelanggan.',
         )
+
+        json_data = json.loads(
+            (Path(__file__).resolve().parent / 'data' / 'segmen_kmeans.json').read_text(
+                encoding='utf-8'
+            )
+        )
+        self.assertEqual(json_data['jumlah_klaster'], 3)
+        self.assertAlmostEqual(json_data['silhouette_score'], 0.655069, places=6)
+        self.assertIn('simulasi eksperimen', json_data['keterangan'].lower())
 
         expected_segments = [
             (
                 'Pembeli Setia',
-                '15',
-                '5,93',
-                'Rp2.091.000',
-                '44,67 hari',
-                'Berikan promo loyalitas dan informasi motif batik terbaru.',
+                '16',
+                '6,25',
+                'Rp2.148.250',
+                '28,56 hari',
+                'Berikan promo loyalitas, penghargaan pelanggan, dan informasi motif batik terbaru.',
             ),
             (
                 'Pembeli Sesekali',
-                '43',
-                '1,60',
-                'Rp847.209',
-                '126,07 hari',
-                'Berikan pengingat pembelian ulang dan promo terbatas.',
+                '39',
+                '1,77',
+                'Rp467.897',
+                '122,05 hari',
+                'Berikan pengingat pembelian ulang, promo terbatas, dan rekomendasi motif sesuai riwayat pembelian.',
             ),
             (
                 'Pembeli Partai Besar',
-                '2',
-                '2,50',
-                'Rp15.225.000',
-                '117,50 hari',
-                'Tawarkan harga grosir dan komunikasi langsung.',
+                '5',
+                '2,60',
+                'Rp10.654.200',
+                '94,60 hari',
+                'Tawarkan harga grosir, diskon pembelian dalam jumlah besar, dan komunikasi langsung untuk pemesanan.',
             ),
         ]
 

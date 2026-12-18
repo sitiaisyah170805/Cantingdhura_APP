@@ -1,5 +1,7 @@
 
 import re
+import json
+from pathlib import Path
 
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
@@ -163,4 +165,58 @@ def pesananku(request):
 
 
 def rekomendasi_harga(request):
-    return render(request, "core/rekomendasi_harga.html")
+    saw_data_path = (
+        Path(__file__).resolve().parent
+        / "data"
+        / "saw_rekomendasi.json"
+    )
+
+    with saw_data_path.open(encoding="utf-8") as file:
+        data = json.load(file)
+
+    kriteria = data["kriteria"]
+    alternatif = data["alternatif"]
+    hasil = []
+
+    for alternatif_data in alternatif:
+        skor = 0
+
+        for kriteria_data in kriteria:
+            kode = kriteria_data["kode"]
+            nilai = alternatif_data["nilai"][kode]
+
+            semua_nilai = [
+                item["nilai"][kode]
+                for item in alternatif
+            ]
+
+            if kriteria_data["jenis"] == "benefit":
+                nilai_normalisasi = nilai / max(semua_nilai)
+            else:
+                nilai_normalisasi = min(semua_nilai) / nilai
+
+            skor += kriteria_data["bobot"] * nilai_normalisasi
+
+        kategori = (
+            "Atas" if skor >= 0.80
+            else "Menengah" if skor >= 0.65
+            else "Dasar"
+        )
+
+        hasil.append({
+            "nama": alternatif_data["nama"],
+            "skor": round(skor, 3),
+            "kategori": kategori,
+        })
+
+    hasil.sort(key=lambda item: item["skor"], reverse=True)
+
+    return render(
+        request,
+        "core/rekomendasi_harga.html",
+        {
+            "hasil": hasil,
+            "kriteria": kriteria,
+            "keterangan": data["keterangan"],
+        },
+    )

@@ -42,7 +42,18 @@ python manage.py createsuperuser
 
 `db.sqlite3` tidak disertakan di GitHub. Karena itu, setiap kali menyiapkan
 proyek dari awal, jalankan `migrate` dan `seed_produk` untuk membuat database
-dan mengisi data awal.
+dan mengisi data simulasi (aman dijalankan berulang kali tanpa menggandakan data).
+
+## Data simulasi dan foto produk
+
+- Perintah `python manage.py seed_produk` mengisi 8 produk batik simulasi beserta
+  10 pesanan simulasi dengan status bervariasi (`Menunggu DP`, `DP Diterima`,
+  `Diproses`, `Selesai`, dan `Dibatalkan`).
+- Nomor WhatsApp simulasi `081200000001` sampai `081200000010` dapat dipakai
+  untuk mencoba halaman **Pesananku** (`/pesananku/`).
+- Gambar banner dan motif batik saat ini menggunakan placeholder di
+  `core/static/core/image/`. Ganti berkas gambar di folder tersebut (atau perbarui
+  kolom `gambar` produk) dengan foto milik kelompok bila sudah tersedia.
 
 ## Menjalankan tes
 

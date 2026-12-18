@@ -1,0 +1,438 @@
+.segment-page {
+    display: grid;
+    gap: 22px;
+}
+
+.segment-page .back-home {
+    justify-self: start;
+    margin-bottom: 0;
+}
+
+.segment-hero {
+    display: grid;
+    gap: 18px;
+}
+
+.segment-hero-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.segment-subtitle {
+    max-width: 660px;
+    margin: 4px 0 0;
+    color: #594c3e;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.segment-method-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid #eadfcf;
+    border-radius: 999px;
+    background: #fff7d7;
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kmeans-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.kmeans-meta-item {
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #eadfcf;
+    border-radius: 10px;
+    background: #fffdfa;
+}
+
+.kmeans-meta-item dt {
+    margin: 0 0 5px;
+    color: #756451;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.kmeans-meta-item dd {
+    margin: 0;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.segment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 15px;
+    border: 1px solid #f0dc8a;
+    border-left: 4px solid var(--yellow);
+    border-radius: 10px;
+    background: #fff9e3;
+    color: #5c4218;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.segment-notice-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin-top: 1px;
+    fill: none;
+    stroke: #9c6a0c;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.segment-notice p {
+    margin: 0;
+}
+
+.segment-section {
+    display: grid;
+    gap: 14px;
+}
+
+.segment-section-header {
+    display: grid;
+    gap: 4px;
+}
+
+.segment-section-title {
+    margin: 0;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.segment-section-desc {
+    margin: 0;
+    color: #756451;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.segment-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.segment-card {
+    --seg-accent: var(--brown);
+    --seg-soft: #fff7d7;
+    --seg-ink: #62451c;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid #eadfcf;
+    border-top: 4px solid var(--seg-accent);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(50, 39, 28, 0.06);
+}
+
+.segment-card--pembeli-setia {
+    --seg-accent: #1f7a53;
+    --seg-soft: #e7f5ee;
+    --seg-ink: #175c3e;
+}
+
+.segment-card--pembeli-sesekali {
+    --seg-accent: #2563a6;
+    --seg-soft: #eaf2fc;
+    --seg-ink: #1b4b80;
+}
+
+.segment-card--pembeli-partai-besar {
+    --seg-accent: #6c46a8;
+    --seg-soft: #f2ecfb;
+    --seg-ink: #513283;
+}
+
+.segment-card-header {
+    display: grid;
+    gap: 8px;
+}
+
+.segment-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.segment-cluster-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--seg-soft);
+    color: var(--seg-ink);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.segment-share-pill {
+    color: var(--seg-ink);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.segment-card-title {
+    margin: 0;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    line-height: 1.25;
+}
+
+.segment-card-summary {
+    margin: 0;
+    color: #625345;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.segment-kpi {
+    display: grid;
+    gap: 4px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    background: var(--seg-soft);
+}
+
+.segment-kpi-label {
+    color: var(--seg-ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.segment-kpi-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.segment-kpi-value strong {
+    color: var(--seg-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+}
+
+.segment-kpi-value span {
+    color: #594c3e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.segment-stats {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+
+.segment-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border: 1px solid #efe7da;
+    border-radius: 8px;
+    background: #fffdfa;
+}
+
+.segment-stat-row dt {
+    color: #625345;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.segment-stat-row dd {
+    flex: 0 0 auto;
+    margin: 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.segment-strategy {
+    margin-top: auto;
+    padding: 12px 14px;
+    border-left: 3px solid var(--seg-accent);
+    border-radius: 8px;
+    background: #faf6ee;
+}
+
+.segment-strategy-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--seg-ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.segment-strategy p {
+    margin: 0;
+    color: #4b3f33;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.segment-table-panel {
+    display: grid;
+    gap: 16px;
+}
+
+.segment-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #eadfcf;
+    border-radius: 10px;
+    background: #fffdfa;
+}
+
+.segment-table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.segment-table th,
+.segment-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eadfcf;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.segment-table thead th {
+    border-bottom: 2px solid #dfd1bd;
+    background: #fff7d7;
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.segment-table tbody tr:hover {
+    background: #fffbf2;
+}
+
+.segment-table tbody tr:last-child th,
+.segment-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.segment-table .col-no {
+    width: 56px;
+    color: #756451;
+    font-weight: 600;
+    text-align: center;
+}
+
+.segment-table .col-nama {
+    min-width: 175px;
+    color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.segment-table .col-num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.segment-table tbody .col-num {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.segment-table .col-rec {
+    min-width: 260px;
+    color: #4b3f33;
+    line-height: 1.55;
+}
+
+.segment-name-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.segment-dot {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+    background: var(--brown);
+}
+
+.segment-dot--pembeli-setia { background: #1f7a53; }
+.segment-dot--pembeli-sesekali { background: #2563a6; }
+.segment-dot--pembeli-partai-besar { background: #6c46a8; }
+
+@media (min-width: 700px) {
+    .kmeans-meta-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .segment-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .segment-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 960px) {
+    .segment-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .segment-card:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .segment-section-title {
+        font-size: 22px;
+    }
+}

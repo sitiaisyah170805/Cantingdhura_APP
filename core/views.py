@@ -1,13 +1,17 @@
 
-import re
 import json
 from pathlib import Path
+import re
 
 from django.shortcuts import get_object_or_404, redirect, render
+from django.templatetags.static import static
 from django.utils.text import slugify
 
 from .forms import PesananForm
 from .models import Pesanan, Produk
+
+
+SEGMEN_DATA_PATH = Path(__file__).resolve().parent / "data" / "segmen_kmeans.json"
 
 
 MOTIF_CLASSES = {
@@ -17,7 +21,33 @@ MOTIF_CLASSES = {
     "pucuk madura": "pucuk",
     "bunga karapan": "bunga",
     "gelombang pagi": "gelombang",
+    "sekar melati": "sekar",
+    "tanjung bumi": "tanjung",
 }
+
+MOTIF_IMAGES = {
+    "laut senja": "core/image/motif-laut-senja.svg",
+    "kembang pesisir": "core/image/motif-kembang-pesisir.svg",
+    "ranting sagara": "core/image/motif-ranting-sagara.svg",
+    "pucuk madura": "core/image/motif-pucuk-madura.svg",
+    "bunga karapan": "core/image/motif-bunga-karapan.svg",
+    "gelombang pagi": "core/image/motif-gelombang-pagi.svg",
+    "sekar melati": "core/image/motif-sekar-melati.svg",
+    "tanjung bumi": "core/image/motif-tanjung-bumi.svg",
+}
+
+DEFAULT_MOTIF_IMAGE = "core/image/placeholder-motif-batik.svg"
+
+
+def resolve_product_image(produk):
+    gambar = (produk.gambar or "").strip()
+    if gambar:
+        if gambar.startswith(("http://", "https://", "/")):
+            return gambar
+        return static(gambar)
+
+    motif_key = produk.motif.strip().casefold()
+    return static(MOTIF_IMAGES.get(motif_key, DEFAULT_MOTIF_IMAGE))
 
 
 def format_rupiah(amount):
@@ -35,8 +65,10 @@ def normalize_nomor_whatsapp(value):
 
 def home(request):
     products = []
+
     for produk in Produk.objects.all():
         jenis_tulis = produk.jenis == "Batik Tulis"
+
         products.append({
             "id": produk.pk,
             "nama": produk.nama,
@@ -48,26 +80,33 @@ def home(request):
                 slugify(produk.motif) or "default",
             ),
             "harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
-            "gambar": produk.gambar,
+            "gambar": resolve_product_image(produk),
             "minimal_dp": produk.minimal_dp,
             "butuh_dp": jenis_tulis,
         })
+
     return render(request, "core/home.html", {"products": products})
 
 
 def detail_produk(request, pk):
     produk = get_object_or_404(Produk, pk=pk)
     motif_key = produk.motif.strip().casefold()
-    motif_class = MOTIF_CLASSES.get(motif_key, slugify(produk.motif) or "default")
+    motif_class = MOTIF_CLASSES.get(
+        motif_key,
+        slugify(produk.motif) or "default",
+    )
+
     return render(request, "core/detail_produk.html", {
         "product": produk,
         "motif_class": motif_class,
+        "gambar_url": resolve_product_image(produk),
         "harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
     })
 
 
 def form_pesanan(request, pk, jenis):
     produk = get_object_or_404(Produk, pk=pk)
+
     if jenis not in ('biasa', 'custom'):
         raise ValueError(f'Jenis pesanan tidak dikenal: {jenis}')
 
@@ -76,6 +115,7 @@ def form_pesanan(request, pk, jenis):
         produk=produk,
         jenis=jenis,
     )
+
     if request.method == 'POST' and form.is_valid():
         pesanan = form.save()
         return redirect('detail_pesanan', pk=pesanan.pk)
@@ -92,8 +132,10 @@ def detail_pesanan(request, pk):
     pesanan = get_object_or_404(Pesanan, pk=pk)
     status_tahapan = ('Menunggu DP', 'DP Diterima', 'Diproses', 'Selesai')
     status_steps = []
+
     if pesanan.status in status_tahapan:
         current_step = status_tahapan.index(pesanan.status)
+
         status_steps = [
             {
                 'label': label,
@@ -103,6 +145,7 @@ def detail_pesanan(request, pk):
             }
             for index, label in enumerate(status_tahapan)
         ]
+
     return render(request, 'core/detail_pesanan.html', {
         'pesanan': pesanan,
         'total_display': format_rupiah(pesanan.total_harga),
@@ -113,13 +156,16 @@ def detail_pesanan(request, pk):
 
 def bayar_dp(request, pk):
     pesanan = get_object_or_404(Pesanan, pk=pk)
+
     if request.method == 'POST':
         updated = Pesanan.objects.filter(
             pk=pk,
             status='Menunggu DP',
         ).update(status='DP Diterima')
+
         if updated:
             return redirect('detail_pesanan', pk=pk)
+
         pesanan.refresh_from_db()
 
     return render(request, 'core/bayar_dp.html', {
@@ -139,10 +185,12 @@ def pesananku(request):
 
     if sudah_mencari:
         nomor_dicari = normalize_nomor_whatsapp(nomor_input)
+
         if not nomor_dicari:
             pesan_error = 'Nomor WhatsApp wajib diisi.'
         else:
             pesanan_list = []
+
             for pesanan in Pesanan.objects.select_related('produk').order_by(
                 '-dibuat_pada',
                 '-pk',
@@ -153,6 +201,7 @@ def pesananku(request):
                         'total_display': format_rupiah(pesanan.total_harga),
                         'dp_display': format_rupiah(pesanan.jumlah_dp),
                     })
+
             pesan_kosong = not pesanan_list
 
     return render(request, 'core/pesananku.html', {
@@ -220,3 +269,52 @@ def rekomendasi_harga(request):
             "keterangan": data["keterangan"],
         },
     )
+
+
+def format_decimal_id(value):
+    return f"{float(value):.2f}".replace(".", ",")
+
+
+def segmen_pelanggan(request):
+    with SEGMEN_DATA_PATH.open(encoding="utf-8") as file:
+        data = json.load(file)
+
+    raw_segments = data.get("segmen", [])
+    total_pelanggan = sum(
+        item["jumlah_pelanggan"] for item in raw_segments
+    )
+
+    raw_silhouette = data.get("silhouette_score")
+    silhouette_score = (
+        format_decimal_id(raw_silhouette)
+        if raw_silhouette is not None else "-"
+    )
+
+    segments = []
+
+    for index, item in enumerate(raw_segments, start=1):
+        persentase = (
+            item["jumlah_pelanggan"] / total_pelanggan * 100
+            if total_pelanggan else 0
+        )
+
+        segments.append({
+            "urutan": index,
+            "nama": item["nama"],
+            "slug": slugify(item["nama"]),
+            "jumlah_pelanggan": item["jumlah_pelanggan"],
+            "persentase_display": f"{persentase:.1f}".replace(".", ",") + "%",
+            "frekuensi_display": format_decimal_id(item["rata_rata_frekuensi"]),
+            "transaksi_display": f"Rp{format(item['rata_rata_transaksi'], ',.0f').replace(',', '.')}",
+            "recency_display": f"{format_decimal_id(item['rata_rata_recency'])} hari",
+            "rekomendasi": item["rekomendasi"],
+        })
+
+    return render(request, "core/segmen_pelanggan.html", {
+        "metode": data.get("metode", "K-Means"),
+        "jumlah_klaster": data.get("jumlah_klaster", len(segments)),
+        "silhouette_score": silhouette_score,
+        "keterangan": data.get("keterangan", ""),
+        "total_pelanggan": total_pelanggan,
+        "segments": segments,
+    })

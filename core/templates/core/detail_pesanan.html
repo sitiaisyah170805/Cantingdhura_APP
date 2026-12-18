@@ -1,26 +1,13 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6d66b">
-    <title>Ringkasan Pesanan | Cantingdhurâ</title>
-    <link rel="stylesheet" href="{% static 'core/home.css' %}">
-</head>
-<body>
-    <header class="topbar">
-        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
-            <span class="brand-logo-frame">
-                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
-            </span>
-            <span class="brand-name">Cantingdhurâ</span>
-        </a>
-    </header>
-
+{% extends "core/base.html" %}
+{% block title %}Ringkasan Pesanan | Cantingdhurâ{% endblock %}
+{% block content %}
     <main class="page-content detail-page">
-        <section class="order-panel">
-            <h1 class="order-heading">Ringkasan Pesanan</h1>
+        <div class="order-shell">
+            <section class="order-panel">
+                <div class="panel-header-row">
+                    <h1 class="order-heading">Ringkasan Pesanan</h1>
+                    <span class="simulation-badge">Data simulasi</span>
+                </div>
             <dl class="order-details">
                 <dt>Nomor pesanan</dt><dd>#{{ pesanan.pk }}</dd>
                 <dt>Jenis pesanan</dt><dd>{{ pesanan.get_jenis_display }}</dd>
@@ -57,7 +44,7 @@
             <p class="payment-confirmed" role="status">DP sudah diterima</p>
             {% endif %}
             <a class="back-home" href="{% url 'home' %}">Kembali ke Beranda</a>
-        </section>
+            </section>
+        </div>
     </main>
-</body>
-</html>
+{% endblock %}

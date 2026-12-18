@@ -1,28 +1,15 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6d66b">
-    <title>Form Pemesanan | Cantingdhurâ</title>
-    <link rel="stylesheet" href="{% static 'core/home.css' %}">
-</head>
-<body>
-    <header class="topbar">
-        <a class="brand" href="{% url 'home' %}" aria-label="Cantingdhurâ, Beranda">
-            <span class="brand-logo-frame">
-                <img class="brand-logo" src="{% static 'core/image/logo.png.png' %}" alt="Logo Cantingdhurâ">
-            </span>
-            <span class="brand-name">Cantingdhurâ</span>
-        </a>
-    </header>
-
+{% extends "core/base.html" %}
+{% block title %}Form Pemesanan | Cantingdhurâ{% endblock %}
+{% block content %}
     <main class="page-content detail-page">
-        <a class="back-home" href="{% url 'detail_produk' product.pk %}">Kembali ke Detail Produk</a>
-        <section class="order-panel" data-price="{{ product.harga }}">
-            <h1 class="order-heading">Pesan {% if jenis_pesanan == 'custom' %}Custom{% else %}Sekarang{% endif %}</h1>
-            <p class="order-product-name">{{ product.nama }}</p>
+        <div class="order-shell">
+            <a class="back-home" href="{% url 'detail_produk' product.pk %}">Kembali ke Detail Produk</a>
+            <section class="order-panel" data-price="{{ product.harga }}">
+                <div class="panel-header-row">
+                    <h1 class="order-heading">Pesan {% if jenis_pesanan == 'custom' %}Custom{% else %}Sekarang{% endif %}</h1>
+                    <span class="simulation-badge">Data simulasi</span>
+                </div>
+                <p class="order-product-name">{{ product.nama }}</p>
             <div class="order-summary" aria-live="polite">
                 <p>Harga produk <strong>{{ harga_display }}</strong></p>
                 <p>Total <strong id="order-total">{{ harga_display }}</strong></p>
@@ -49,9 +36,12 @@
                 {% endif %}
                 <button class="order-button" type="submit">Buat Pesanan</button>
             </form>
-        </section>
+            </section>
+        </div>
     </main>
 
+{% endblock %}
+{% block scripts %}
     <script>
         (function () {
             const panel = document.querySelector('.order-panel');
@@ -75,5 +65,4 @@
             perbaruiRingkasan();
         }());
     </script>
-</body>
-</html>
+{% endblock %}

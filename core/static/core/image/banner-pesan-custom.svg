@@ -17,9 +17,4 @@
     <polygon points="0,-105 26,-26 105,0 26,26 0,105 -26,26 -105,0 -26,-26" fill="#f3d88e"/>
     <circle r="126" fill="none" stroke="#f3d88e" stroke-width="2.5"/>
   </g>
-  <g transform="translate(815 24)">
-    <rect width="360" height="58" rx="10" fill="#1e202c" fill-opacity="0.82" stroke="#f3d88e" stroke-opacity="0.7" stroke-width="1.5"/>
-    <text x="180" y="25" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">PLACEHOLDER FOTO BANNER</text>
-    <text x="180" y="45" text-anchor="middle" fill="#fff6de" font-family="Segoe UI, Arial, sans-serif" font-size="12">Ganti dengan foto pesanan custom milik kelompok</text>
-  </g>
 </svg>

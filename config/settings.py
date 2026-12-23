@@ -27,6 +27,7 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-(_lmfllr2*9%*u
 DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
 
 ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h]
+NOMOR_WA_PENJUAL = os.environ.get("NOMOR_WA_PENJUAL", "6281200000000")
 
 
 # Application definition

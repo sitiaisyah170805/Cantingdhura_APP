@@ -2,8 +2,10 @@ import json
 from pathlib import Path
 import re
 from decimal import Decimal
+from urllib.parse import quote
 
 from django.contrib.admin.views.decorators import staff_member_required
+from django.conf import settings
 from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
@@ -152,11 +154,15 @@ def detail_produk(request, pk):
     produk = get_object_or_404(Produk, pk=pk)
     motif_key = produk.motif.strip().casefold()
     motif_class = MOTIF_CLASSES.get(motif_key, slugify(produk.motif) or "default")
+    pesan_whatsapp = f"Halo, saya ingin bertanya tentang {produk.nama}."
     return render(request, "core/detail_produk.html", {
         "product": produk,
         "motif_class": motif_class,
         "gambar_url": resolve_product_image(produk),
         "harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
+        "wa_penjual_url": (
+            f"https://wa.me/{settings.NOMOR_WA_PENJUAL}?text={quote(pesan_whatsapp, safe='')}"
+        ),
     })
 
 

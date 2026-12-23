@@ -79,8 +79,6 @@ def home(request):
             ),
             "harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
             "gambar": resolve_product_image(produk),
-            "minimal_dp": produk.minimal_dp,
-            "butuh_dp": jenis_tulis,
         })
     return render(request, "core/home.html", {"products": products})
 

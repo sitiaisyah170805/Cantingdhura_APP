@@ -44,9 +44,9 @@ class HomePageTests(TestCase):
 		self.assertContains(response, 'data-category="cap"')
 		self.assertContains(response, 'data-search="laut senja batik tulis laut senja"')
 		self.assertContains(response, 'Rp 295.000')
-		self.assertContains(response, 'Min. DP 35%')
+		self.assertContains(response, 'Min. DP 50%')
 		self.assertContains(response, 'src="https://example.com/kembang.jpg"')
-		self.assertEqual(response.content.decode().count('Min. DP '), 1)
+		self.assertEqual(response.content.decode().count('Min. DP 50%'), 2)
 		self.assertContains(response, reverse('detail_produk', kwargs={'pk': tulis.pk}))
 		self.assertContains(response, reverse('pesananku'))
 

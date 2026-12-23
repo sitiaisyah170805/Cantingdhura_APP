@@ -6,8 +6,6 @@
     <path d="M0-155 L34-34 L155 0 L34 34 L0 155 L-34 34 L-155 0 L-34-34 Z" fill="#f7dca1" fill-opacity="0.18"/>
   </g>
   <rect x="20" y="20" width="560" height="460" rx="14" fill="none" stroke="#f5dca0" stroke-opacity="0.4" stroke-width="2.5"/>
-  <rect x="105" y="185" width="390" height="126" rx="16" fill="#331519" fill-opacity="0.82" stroke="#ffd65c" stroke-width="2"/>
-  <text x="300" y="220" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">PLACEHOLDER FOTO BATIK</text>
+  <rect x="105" y="224" width="390" height="56" rx="16" fill="#331519" fill-opacity="0.82" stroke="#ffd65c" stroke-width="2"/>
   <text x="300" y="255" text-anchor="middle" fill="#fffaf0" font-family="Georgia, serif" font-size="25" font-weight="700">Motif Bunga Karapan</text>
-  <text x="300" y="287" text-anchor="middle" fill="#eadbc4" font-family="Segoe UI, Arial, sans-serif" font-size="14">Ganti dengan foto milik kelompok</text>
 </svg>

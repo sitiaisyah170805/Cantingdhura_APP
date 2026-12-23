@@ -86,7 +86,6 @@ input { font: inherit; }
 .header-icon { color: var(--brown); text-decoration: none; }
 
 .header-icon svg,
-.product-actions svg,
 .search-icon svg,
 .nav-item svg {
     width: 100%;
@@ -443,9 +442,6 @@ input { font: inherit; }
 
 .product-info { display: flex; min-height: 35px; align-items: center; justify-content: space-between; gap: 4px; padding: 4px 7px 5px; }
 .product-price { margin: 0; color: #392816; font-size: 9px; font-weight: 800; white-space: nowrap; }
-.product-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; }
-.product-actions span { display: grid; width: 17px; height: 17px; place-items: center; color: #fff; }
-.product-actions svg { stroke-width: 2.3; }
 .result-count { margin: 10px 0 0; color: #81786d; font-size: 9px; text-align: right; }
 .empty-state { padding: 28px 0; color: #81786d; font-size: 13px; text-align: center; }
 
@@ -469,8 +465,8 @@ input { font: inherit; }
     background: #fffdfa;
 }
 
-.bottom-nav-inner { display: grid; min-height: 67px; grid-template-columns: repeat(5, 1fr); }
-.bottom-nav-inner--staff { grid-template-columns: repeat(6, 1fr); }
+.bottom-nav-inner { display: grid; min-height: 67px; grid-template-columns: repeat(4, 1fr); }
+.bottom-nav-inner--staff { grid-template-columns: repeat(5, 1fr); }
 .nav-item { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; color: #99938b; font-size: 10px; font-weight: 500; text-decoration: none; }
 .nav-item svg { width: 20px; height: 20px; stroke-width: 1.6; }
 .nav-item.is-current { color: #dc850e; }
@@ -641,7 +637,6 @@ input { font: inherit; }
     .product-name { padding: 6px 9px; font-size: 13px; }
     .product-info { min-height: 47px; padding: 6px 11px; }
     .product-price { font-size: 12px; }
-    .product-actions span { width: 20px; height: 20px; }
 
     .order-shell { max-width: 680px; margin: 0 auto; }
     .tracking-page { max-width: 720px; margin-right: auto; margin-left: auto; }
@@ -713,7 +708,6 @@ input { font: inherit; }
     .product-name { padding: 6px 10px; font-size: 15px; }
     .product-price { font-size: 14px; }
     .product-info { min-height: 52px; padding: 8px 12px 10px; }
-    .product-actions span { width: 22px; height: 22px; }
     .result-count { margin-top: 14px; font-size: 13px; }
 
     .site-footer { margin-top: 48px; padding: 36px 40px 28px; }

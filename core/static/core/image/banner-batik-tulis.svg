@@ -19,9 +19,4 @@
     <path d="M0-75 C22-35 22 35 0 75 C-22 35-22-35 0-75Z" fill="#f7df9c"/>
     <path d="M-75 0 C-35-22 35-22 75 0 C35 22-35 22-75 0Z" fill="#f7df9c"/>
   </g>
-  <g transform="translate(815 24)">
-    <rect width="360" height="58" rx="10" fill="#23160c" fill-opacity="0.78" stroke="#f5d57a" stroke-opacity="0.7" stroke-width="1.5"/>
-    <text x="180" y="25" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">PLACEHOLDER FOTO BANNER</text>
-    <text x="180" y="45" text-anchor="middle" fill="#fff6de" font-family="Segoe UI, Arial, sans-serif" font-size="12">Ganti dengan foto Batik Tulis milik kelompok</text>
-  </g>
 </svg>

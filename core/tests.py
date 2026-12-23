@@ -233,6 +233,19 @@ class ProductDetailTests(TestCase):
 		self.assertContains(response, produk.nama)
 		self.assertContains(response, reverse('pesananku'))
 
+	def test_detail_page_includes_encoded_whatsapp_product_name(self):
+		produk = Produk.objects.create(
+			nama="Motif Pesisir",
+			jenis="Batik Tulis",
+			motif="Kembang Pesisir",
+			harga="295000",
+		)
+
+		response = self.client.get(reverse('detail_produk', kwargs={'pk': produk.pk}))
+
+		self.assertContains(response, 'wa.me/6281200000000')
+		self.assertContains(response, 'Motif%20Pesisir')
+
 	def test_detail_page_returns_404_for_missing_product(self):
 		response = self.client.get(reverse('detail_produk', kwargs={'pk': 999999}))
 

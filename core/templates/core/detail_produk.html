@@ -23,6 +23,7 @@
                 <div class="order-actions">
                     <a class="order-button" href="{% url 'pesan_produk' product.pk %}">Pesan Sekarang</a>
                     <a class="order-button order-button--secondary" href="{% url 'pesan_custom' product.pk %}">Pesan Custom</a>
+                    <a class="order-button order-button--secondary" href="{{ wa_penjual_url }}" target="_blank" rel="noopener noreferrer">Tanya penjual via WhatsApp</a>
                 </div>
             </div>
         </article>

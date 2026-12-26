@@ -1,0 +1,97 @@
+{
+  "keterangan": "Data simulasi kelompok. Bobot merupakan usulan kelompok. C4 (lama pengerjaan) menggunakan jenis Benefit sesuai sheet produk_SAW pada Excel.",
+  "kriteria": [
+    {
+      "kode": "C1",
+      "nama": "Kualitas kain dan pewarnaan",
+      "jenis": "benefit",
+      "bobot": 0.25
+    },
+    {
+      "kode": "C2",
+      "nama": "Kerumitan motif",
+      "jenis": "benefit",
+      "bobot": 0.25
+    },
+    {
+      "kode": "C3",
+      "nama": "Kerapian cantingan",
+      "jenis": "benefit",
+      "bobot": 0.2
+    },
+    {
+      "kode": "C4",
+      "nama": "Lama pengerjaan",
+      "jenis": "benefit",
+      "bobot": 0.15
+    },
+    {
+      "kode": "C5",
+      "nama": "Biaya bahan dan tenaga kerja",
+      "jenis": "cost",
+      "bobot": 0.15
+    }
+  ],
+  "alternatif": [
+    {
+      "nama": "Batik tulis halus, motif Flora",
+      "nilai": {
+        "C1": 5,
+        "C2": 5,
+        "C3": 5,
+        "C4": 10,
+        "C5": 450
+      }
+    },
+    {
+      "nama": "Batik tulis, motif Geometris",
+      "nilai": {
+        "C1": 4,
+        "C2": 3,
+        "C3": 4,
+        "C4": 7,
+        "C5": 300
+      }
+    },
+    {
+      "nama": "Batik tulis, motif Fauna",
+      "nilai": {
+        "C1": 4,
+        "C2": 4,
+        "C3": 4,
+        "C4": 8,
+        "C5": 350
+      }
+    },
+    {
+      "nama": "Batik tulis, motif Kontemporer",
+      "nilai": {
+        "C1": 4,
+        "C2": 4,
+        "C3": 3,
+        "C4": 6,
+        "C5": 320
+      }
+    },
+    {
+      "nama": "Batik cap, motif Klasik",
+      "nilai": {
+        "C1": 3,
+        "C2": 2,
+        "C3": 3,
+        "C4": 2,
+        "C5": 120
+      }
+    },
+    {
+      "nama": "Batik cap, motif Kontemporer",
+      "nilai": {
+        "C1": 3,
+        "C2": 2,
+        "C3": 3,
+        "C4": 2,
+        "C5": 130
+      }
+    }
+  ]
+}

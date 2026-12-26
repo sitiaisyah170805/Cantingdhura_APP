@@ -12,8 +12,6 @@
   <path d="M0 375 Q75 340 150 375 T300 375 T450 375 T600 375" fill="none" stroke="#9fd3cf" stroke-opacity="0.34" stroke-width="5"/>
   <path d="M0 420 Q75 385 150 420 T300 420 T450 420 T600 420" fill="none" stroke="#f5dca0" stroke-opacity="0.28" stroke-width="4"/>
   <rect x="20" y="20" width="560" height="460" rx="14" fill="none" stroke="#f5dca0" stroke-opacity="0.4" stroke-width="2.5"/>
-  <rect x="105" y="185" width="390" height="126" rx="16" fill="#23160c" fill-opacity="0.82" stroke="#ffd65c" stroke-width="2"/>
-  <text x="300" y="220" text-anchor="middle" fill="#ffd65c" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">PLACEHOLDER FOTO BATIK</text>
+  <rect x="105" y="224" width="390" height="56" rx="16" fill="#23160c" fill-opacity="0.82" stroke="#ffd65c" stroke-width="2"/>
   <text x="300" y="255" text-anchor="middle" fill="#fffaf0" font-family="Georgia, serif" font-size="25" font-weight="700">Motif Laut Senja</text>
-  <text x="300" y="287" text-anchor="middle" fill="#eadbc4" font-family="Segoe UI, Arial, sans-serif" font-size="14">Ganti dengan foto milik kelompok</text>
 </svg>

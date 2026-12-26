@@ -1,5 +1,6 @@
 .segment-page {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 22px;
 }
 
@@ -10,6 +11,8 @@
 
 .segment-hero {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
     gap: 18px;
 }
 
@@ -107,6 +110,8 @@
 
 .segment-section {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
     gap: 14px;
 }
 
@@ -315,14 +320,31 @@
 
 .segment-table-panel {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
     gap: 16px;
 }
 
+.segment-scroll-hint {
+    margin: -6px 0 0;
+    color: #756451;
+    font-size: 12px;
+}
+
 .segment-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid #eadfcf;
     border-radius: 10px;
     background: #fffdfa;
+}
+
+.segment-table-wrap:focus-visible {
+    outline: 3px solid #dc850e;
+    outline-offset: 2px;
 }
 
 .segment-table {
@@ -434,5 +456,9 @@
 
     .segment-section-title {
         font-size: 22px;
+    }
+
+    .segment-scroll-hint {
+        display: none;
     }
 }

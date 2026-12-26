@@ -1,0 +1,276 @@
+{
+  "keterangan_dataset": "Dataset simulasi berisi 60 pelanggan untuk eksperimen K-Means, bukan data transaksi pelanggan nyata dari database Django.",
+  "jumlah_pelanggan": 60,
+  "random_seed": 42,
+  "n_init": 20,
+  "target_silhouette": 0.5,
+  "total_konfigurasi_diuji": 16,
+  "total_konfigurasi_valid": 16,
+  "konfigurasi_terbaik": {
+    "nama_konfigurasi": "K=2 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",
+    "k": 2,
+    "standardisasi": "Tanpa Standardisasi",
+    "fitur": "Frekuensi, Total_Nilai, Recency",
+    "silhouette_score": 0.8742,
+    "silhouette_score_exact": 0.874185,
+    "target_tercapai": true,
+    "ringkasan_klaster": [
+      {
+        "klaster": 0,
+        "jumlah_pelanggan": 55,
+        "rata_rata_frekuensi": 3.07,
+        "rata_rata_total_nilai": 956727.0,
+        "rata_rata_recency": 94.85
+      },
+      {
+        "klaster": 1,
+        "jumlah_pelanggan": 5,
+        "rata_rata_frekuensi": 2.6,
+        "rata_rata_total_nilai": 10654200.0,
+        "rata_rata_recency": 94.6
+      }
+    ]
+  },
+  "konfigurasi_terbaik_terstandardisasi": {
+    "nama_konfigurasi": "K=3 | StandardScaler | Frekuensi, Total_Nilai, Recency",
+    "k": 3,
+    "standardisasi": "StandardScaler",
+    "fitur": "Frekuensi, Total_Nilai, Recency",
+    "silhouette_score": 0.6551,
+    "silhouette_score_exact": 0.655069,
+    "target_tercapai": true,
+    "ringkasan_klaster": [
+      {
+        "klaster": 0,
+        "jumlah_pelanggan": 5,
+        "rata_rata_frekuensi": 2.6,
+        "rata_rata_total_nilai": 10654200.0,
+        "rata_rata_recency": 94.6
+      },
+      {
+        "klaster": 1,
+        "jumlah_pelanggan": 16,
+        "rata_rata_frekuensi": 6.25,
+        "rata_rata_total_nilai": 2148250.0,
+        "rata_rata_recency": 28.56
+      },
+      {
+        "klaster": 2,
+        "jumlah_pelanggan": 39,
+        "rata_rata_frekuensi": 1.77,
+        "rata_rata_total_nilai": 467897.0,
+        "rata_rata_recency": 122.05
+      }
+    ]
+  },
+  "perbandingan_k3_3fitur_scaled": {
+    "nama_konfigurasi": "K=3 | StandardScaler | Frekuensi, Total_Nilai, Recency",
+    "silhouette_score": 0.6551,
+    "ringkasan_klaster": [
+      {
+        "klaster": 0,
+        "jumlah_pelanggan": 5,
+        "rata_rata_frekuensi": 2.6,
+        "rata_rata_total_nilai": 10654200.0,
+        "rata_rata_recency": 94.6
+      },
+      {
+        "klaster": 1,
+        "jumlah_pelanggan": 16,
+        "rata_rata_frekuensi": 6.25,
+        "rata_rata_total_nilai": 2148250.0,
+        "rata_rata_recency": 28.56
+      },
+      {
+        "klaster": 2,
+        "jumlah_pelanggan": 39,
+        "rata_rata_frekuensi": 1.77,
+        "rata_rata_total_nilai": 467897.0,
+        "rata_rata_recency": 122.05
+      }
+    ]
+  },
+  "evaluasi_integrasi_django": {
+    "keputusan": "core/data/segmen_kmeans.json tidak ditimpa otomatis.",
+    "alasan": "1) Konfigurasi dengan Silhouette Score tertinggi mutlak (K=2 tanpa standardisasi, 0.8742) hanya menghasilkan 2 klaster dan didominasi skala Total_Nilai sehingga tidak sesuai untuk halaman Segmen Pelanggan yang menyajikan 3 segmen bisnis. 2) Dataset eksperimen berupa data simulasi terpisah (60 pelanggan) sementara database utama baru memiliki data pesanan terbatas. 3) File core/data/segmen_kmeans.json saat ini terikat pada baseline aplikasi dan pengujian Django yang sudah berjalan; pembaruan baru layak dilakukan jika pengguna menyetujui penggantian dengan hasil K=3 StandardScaler atau saat data transaksi nyata sudah mencukupi."
+  },
+  "alasan_pemilihan": "Secara numerik murni, konfigurasi 'K=2 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency' memperoleh Silhouette Score tertinggi sebesar 0.8742 (melampaui target >= 0.5). Namun karena tanpa standardisasi jarak Euclidean didominasi skala Total_Nilai (jutaan rupiah) dibanding Frekuensi dan Recency, klaster yang terbentuk hanya memisahkan 5 pembeli nilai besar dari 55 pelanggan lainnya. Pada konfigurasi dengan StandardScaler, skor tertinggi diraih oleh 'K=3 | StandardScaler | Frekuensi, Total_Nilai, Recency' sebesar 0.6551, yang mampu memisahkan ketiga pola pelanggan secara seimbang.",
+  "semua_hasil": [
+    {
+      "nama_konfigurasi": "K=2 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",
+      "k": 2,
+      "standardisasi": "Tanpa Standardisasi",
+      "fitur": "Frekuensi, Total_Nilai, Recency",
+      "silhouette_score": 0.8742,
+      "silhouette_score_exact": 0.874185,
+      "inertia": 78504763863259.86,
+      "status": "Valid",
+      "keterangan_terbaik": "Konfigurasi Terbaik (Silhouette Score tertinggi = 0.8742)"
+    },
+    {
+      "nama_konfigurasi": "K=3 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",
+      "k": 3,
+      "standardisasi": "Tanpa Standardisasi",
+      "fitur": "Frekuensi, Total_Nilai, Recency",
+      "silhouette_score": 0.7457,
+      "silhouette_score_exact": 0.745677,
+      "inertia": 39522066552711.01,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=4 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",
+      "k": 4,
+      "standardisasi": "Tanpa Standardisasi",
+      "fitur": "Frekuensi, Total_Nilai, Recency",
+      "silhouette_score": 0.7587,
+      "silhouette_score_exact": 0.75869,
+      "inertia": 13977619843959.354,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=5 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",
+      "k": 5,
+      "standardisasi": "Tanpa Standardisasi",
+      "fitur": "Frekuensi, Total_Nilai, Recency",
+      "silhouette_score": 0.7633,
+      "silhouette_score_exact": 0.763317,
+      "inertia": 7061059176330.0205,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=2 | StandardScaler | Frekuensi, Total_Nilai, Recency",
+      "k": 2,
+      "standardisasi": "StandardScaler",
+      "fitur": "Frekuensi, Total_Nilai, Recency",
+      "silhouette_score": 0.5765,
+      "silhouette_score_exact": 0.576506,
+      "inertia": 86.121,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=3 | StandardScaler | Frekuensi, Total_Nilai, Recency",
+      "k": 3,
+      "standardisasi": "StandardScaler",
+      "fitur": "Frekuensi, Total_Nilai, Recency",
+      "silhouette_score": 0.6551,
+      "silhouette_score_exact": 0.655069,
+      "inertia": 37.058,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=4 | StandardScaler | Frekuensi, Total_Nilai, Recency",
+      "k": 4,
+      "standardisasi": "StandardScaler",
+      "fitur": "Frekuensi, Total_Nilai, Recency",
+      "silhouette_score": 0.5048,
+      "silhouette_score_exact": 0.504805,
+      "inertia": 23.6784,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=5 | StandardScaler | Frekuensi, Total_Nilai, Recency",
+      "k": 5,
+      "standardisasi": "StandardScaler",
+      "fitur": "Frekuensi, Total_Nilai, Recency",
+      "silhouette_score": 0.4833,
+      "silhouette_score_exact": 0.483325,
+      "inertia": 18.5818,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=2 | Tanpa Standardisasi | Frekuensi, Recency",
+      "k": 2,
+      "standardisasi": "Tanpa Standardisasi",
+      "fitur": "Frekuensi, Recency",
+      "silhouette_score": 0.6027,
+      "silhouette_score_exact": 0.602746,
+      "inertia": 42250.2629,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=3 | Tanpa Standardisasi | Frekuensi, Recency",
+      "k": 3,
+      "standardisasi": "Tanpa Standardisasi",
+      "fitur": "Frekuensi, Recency",
+      "silhouette_score": 0.5721,
+      "silhouette_score_exact": 0.572076,
+      "inertia": 18937.858,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=4 | Tanpa Standardisasi | Frekuensi, Recency",
+      "k": 4,
+      "standardisasi": "Tanpa Standardisasi",
+      "fitur": "Frekuensi, Recency",
+      "silhouette_score": 0.5869,
+      "silhouette_score_exact": 0.58694,
+      "inertia": 9871.3673,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=5 | Tanpa Standardisasi | Frekuensi, Recency",
+      "k": 5,
+      "standardisasi": "Tanpa Standardisasi",
+      "fitur": "Frekuensi, Recency",
+      "silhouette_score": 0.5689,
+      "silhouette_score_exact": 0.568866,
+      "inertia": 6356.8813,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=2 | StandardScaler | Frekuensi, Recency",
+      "k": 2,
+      "standardisasi": "StandardScaler",
+      "fitur": "Frekuensi, Recency",
+      "silhouette_score": 0.6532,
+      "silhouette_score_exact": 0.653245,
+      "inertia": 33.553,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=3 | StandardScaler | Frekuensi, Recency",
+      "k": 3,
+      "standardisasi": "StandardScaler",
+      "fitur": "Frekuensi, Recency",
+      "silhouette_score": 0.4997,
+      "silhouette_score_exact": 0.499689,
+      "inertia": 18.4806,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=4 | StandardScaler | Frekuensi, Recency",
+      "k": 4,
+      "standardisasi": "StandardScaler",
+      "fitur": "Frekuensi, Recency",
+      "silhouette_score": 0.4784,
+      "silhouette_score_exact": 0.47844,
+      "inertia": 13.6615,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    },
+    {
+      "nama_konfigurasi": "K=5 | StandardScaler | Frekuensi, Recency",
+      "k": 5,
+      "standardisasi": "StandardScaler",
+      "fitur": "Frekuensi, Recency",
+      "silhouette_score": 0.4488,
+      "silhouette_score_exact": 0.448847,
+      "inertia": 9.8425,
+      "status": "Valid",
+      "keterangan_terbaik": "-"
+    }
+  ]
+}

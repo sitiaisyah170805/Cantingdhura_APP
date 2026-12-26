@@ -1,0 +1,17 @@
+Nama_Konfigurasi,K,Standardisasi,Fitur,Silhouette_Score,Inertia,Status,Keterangan_Terbaik
+"K=2 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",2,Tanpa Standardisasi,"Frekuensi, Total_Nilai, Recency",0.874185,78504763863259.86,Valid,Konfigurasi Terbaik (Silhouette Score tertinggi = 0.8742)
+"K=3 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",3,Tanpa Standardisasi,"Frekuensi, Total_Nilai, Recency",0.745677,39522066552711.01,Valid,-
+"K=4 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",4,Tanpa Standardisasi,"Frekuensi, Total_Nilai, Recency",0.75869,13977619843959.354,Valid,-
+"K=5 | Tanpa Standardisasi | Frekuensi, Total_Nilai, Recency",5,Tanpa Standardisasi,"Frekuensi, Total_Nilai, Recency",0.763317,7061059176330.0205,Valid,-
+"K=2 | StandardScaler | Frekuensi, Total_Nilai, Recency",2,StandardScaler,"Frekuensi, Total_Nilai, Recency",0.576506,86.121,Valid,-
+"K=3 | StandardScaler | Frekuensi, Total_Nilai, Recency",3,StandardScaler,"Frekuensi, Total_Nilai, Recency",0.655069,37.058,Valid,-
+"K=4 | StandardScaler | Frekuensi, Total_Nilai, Recency",4,StandardScaler,"Frekuensi, Total_Nilai, Recency",0.504805,23.6784,Valid,-
+"K=5 | StandardScaler | Frekuensi, Total_Nilai, Recency",5,StandardScaler,"Frekuensi, Total_Nilai, Recency",0.483325,18.5818,Valid,-
+"K=2 | Tanpa Standardisasi | Frekuensi, Recency",2,Tanpa Standardisasi,"Frekuensi, Recency",0.602746,42250.2629,Valid,-
+"K=3 | Tanpa Standardisasi | Frekuensi, Recency",3,Tanpa Standardisasi,"Frekuensi, Recency",0.572076,18937.858,Valid,-
+"K=4 | Tanpa Standardisasi | Frekuensi, Recency",4,Tanpa Standardisasi,"Frekuensi, Recency",0.58694,9871.3673,Valid,-
+"K=5 | Tanpa Standardisasi | Frekuensi, Recency",5,Tanpa Standardisasi,"Frekuensi, Recency",0.568866,6356.8813,Valid,-
+"K=2 | StandardScaler | Frekuensi, Recency",2,StandardScaler,"Frekuensi, Recency",0.653245,33.553,Valid,-
+"K=3 | StandardScaler | Frekuensi, Recency",3,StandardScaler,"Frekuensi, Recency",0.499689,18.4806,Valid,-
+"K=4 | StandardScaler | Frekuensi, Recency",4,StandardScaler,"Frekuensi, Recency",0.47844,13.6615,Valid,-
+"K=5 | StandardScaler | Frekuensi, Recency",5,StandardScaler,"Frekuensi, Recency",0.448847,9.8425,Valid,-

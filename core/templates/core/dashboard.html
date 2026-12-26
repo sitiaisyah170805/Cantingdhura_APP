@@ -1,0 +1,63 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Dashboard Pengelola | Cantingdhurâ{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'core/dashboard.css' %}">{% endblock %}
+{% block content %}
+    <main class="page-content dashboard-page">
+        <header class="dashboard-heading">
+            <div>
+                <p class="dashboard-eyebrow">Ringkasan usaha</p>
+                <h1>Dashboard Pengelola</h1>
+            </div>
+            <span class="simulation-label">Data simulasi</span>
+        </header>
+        <p class="simulation-note">Data simulasi untuk demo. Ringkasan dihitung dari tabel Pesanan dan bukan laporan transaksi nyata.</p>
+
+        <section class="dashboard-kpis" aria-label="Indikator pesanan">
+            <article class="dashboard-card">
+                <h2>Jumlah pesanan</h2>
+                <p class="dashboard-value">{{ jumlah_pesanan }}</p>
+            </article>
+            <article class="dashboard-card">
+                <h2>Total nilai pesanan</h2>
+                <p class="dashboard-value">{{ total_nilai_display }}</p>
+            </article>
+            <article class="dashboard-card">
+                <h2>Total DP</h2>
+                <p class="dashboard-value">{{ total_dp_display }}</p>
+            </article>
+            <article class="dashboard-card">
+                <h2>Pesanan selesai</h2>
+                <p class="dashboard-value">{{ persentase_selesai }}%</p>
+            </article>
+            <article class="dashboard-card">
+                <h2>Motif Terlaris</h2>
+                <p class="dashboard-value">{{ nama_motif_terlaris }}</p>
+                <p class="dashboard-unit">{{ jumlah_lembar_terlaris }} (lembar)</p>
+            </article>
+        </section>
+
+        <section class="dashboard-card status-panel" aria-labelledby="status-heading">
+            <div class="status-panel-heading">
+                <div>
+                    <p class="dashboard-eyebrow">Rincian pesanan</p>
+                    <h2 id="status-heading">Jumlah pesanan per status</h2>
+                </div>
+                <span>Grafik batang</span>
+            </div>
+            <ul class="status-chart" aria-label="Grafik jumlah pesanan per status">
+                {% for item in status_pesanan %}
+                <li class="status-chart-item">
+                    <div class="status-chart-label">
+                        <span>{{ item.label }}</span>
+                        <strong>{{ item.jumlah }}</strong>
+                    </div>
+                    <div class="status-chart-track" aria-hidden="true">
+                        <span class="status-chart-bar" style="width: {{ item.lebar }}%"></span>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+{% endblock %}

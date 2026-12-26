@@ -2,7 +2,12 @@
 import json
 from pathlib import Path
 import re
+from decimal import Decimal
+from urllib.parse import quote
 
+from django.contrib.admin.views.decorators import staff_member_required
+from django.conf import settings
+from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
 from django.utils.text import slugify
@@ -81,26 +86,101 @@ def home(request):
             ),
             "harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
             "gambar": resolve_product_image(produk),
-            "minimal_dp": produk.minimal_dp,
-            "butuh_dp": jenis_tulis,
         })
 
     return render(request, "core/home.html", {"products": products})
 
 
+@staff_member_required(login_url='admin:login')
+def dashboard(request):
+    ringkasan = Pesanan.objects.aggregate(
+        jumlah=Count('pk'),
+        total=Sum('total_harga'),
+        dp=Sum('jumlah_dp'),
+    )
+
+    motif_terlaris = (
+        Pesanan.objects
+        .filter(produk__isnull=False)
+        .exclude(status='Dibatalkan')
+        .values('produk__motif')
+        .annotate(total=Sum('jumlah'))
+        .order_by('-total', 'produk__motif')
+        .first()
+    )
+
+    jumlah_per_status = dict(
+        Pesanan.objects.values('status')
+        .annotate(jumlah=Count('pk'))
+        .values_list('status', 'jumlah')
+    )
+
+    pilihan_status = list(Pesanan.STATUS_PESANAN)
+
+    status_tambahan = (
+        (status, status)
+        for status in jumlah_per_status
+        if status not in dict(pilihan_status)
+    )
+
+    pilihan_status.extend(status_tambahan)
+    jumlah_maksimal = max(jumlah_per_status.values(), default=0)
+    status_pesanan = []
+
+    for status, label in pilihan_status:
+        jumlah = jumlah_per_status.get(status, 0)
+        status_pesanan.append({
+            'label': label,
+            'jumlah': jumlah,
+            'lebar': jumlah / jumlah_maksimal * 100 if jumlah_maksimal else 0,
+        })
+
+    jumlah_pesanan = ringkasan['jumlah']
+    jumlah_selesai = jumlah_per_status.get('Selesai', 0)
+
+    persentase_selesai = (
+        round(jumlah_selesai / jumlah_pesanan * 100, 1)
+        if jumlah_pesanan else 0
+    )
+
+    return render(request, 'core/dashboard.html', {
+        'jumlah_pesanan': jumlah_pesanan,
+        'total_nilai_display': format_rupiah(
+            ringkasan['total'] or Decimal('0.00')
+        ),
+        'total_dp_display': format_rupiah(
+            ringkasan['dp'] or Decimal('0.00')
+        ),
+        'persentase_selesai': persentase_selesai,
+        'status_pesanan': status_pesanan,
+        'nama_motif_terlaris': (
+            motif_terlaris['produk__motif'] if motif_terlaris else '-'
+        ),
+        'jumlah_lembar_terlaris': (
+            motif_terlaris['total'] if motif_terlaris else 0
+        ),
+    })
+
+
 def detail_produk(request, pk):
     produk = get_object_or_404(Produk, pk=pk)
     motif_key = produk.motif.strip().casefold()
+
     motif_class = MOTIF_CLASSES.get(
         motif_key,
         slugify(produk.motif) or "default",
     )
+
+    pesan_whatsapp = f"Halo, saya ingin bertanya tentang {produk.nama}."
 
     return render(request, "core/detail_produk.html", {
         "product": produk,
         "motif_class": motif_class,
         "gambar_url": resolve_product_image(produk),
         "harga_display": f"Rp {format(produk.harga, ',.0f').replace(',', '.')}",
+        "wa_penjual_url": (
+            f"https://wa.me/{settings.NOMOR_WA_PENJUAL}?text={quote(pesan_whatsapp, safe='')}"
+        ),
     })
 
 
@@ -172,7 +252,8 @@ def bayar_dp(request, pk):
         'pesanan': pesanan,
         'nama_produk': pesanan.produk.nama if pesanan.produk else 'Pesanan custom',
         'dp_display': format_rupiah(pesanan.jumlah_dp),
-        'dp_sudah_diterima': pesanan.status != 'Menunggu DP',
+        'dp_dibatalkan': pesanan.status == 'Dibatalkan',
+        'dp_sudah_diterima': pesanan.status not in ('Menunggu DP', 'Dibatalkan'),
     })
 
 
@@ -213,6 +294,7 @@ def pesananku(request):
     })
 
 
+@staff_member_required(login_url='admin:login')
 def rekomendasi_harga(request):
     saw_data_path = (
         Path(__file__).resolve().parent

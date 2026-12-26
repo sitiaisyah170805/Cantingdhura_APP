@@ -1,231 +1,243 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rekomendasi Harga Batik - Cantingdhura</title>
+{% extends 'core/base.html' %} {% block title %}Rekomendasi Harga SAW |
+Cantingdhurâ{% endblock %} {% block content %}
+<style>
+  .saw-page {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 25px;
+    color: #443126;
+  }
 
-    <style>
-      * {
-        box-sizing: border-box;
-      }
+  .saw-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
 
-      body {
-        font-family: Arial, sans-serif;
-        background: #f8f5f0;
-        margin: 0;
-        padding: 30px;
-        color: #333;
-      }
+  .saw-header h1 {
+    color: #70452c;
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
 
-      .container {
-        max-width: 1100px;
-        margin: auto;
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-      }
+  .saw-header p {
+    color: #777;
+    line-height: 1.6;
+  }
 
-      h1 {
-        color: #70452c;
-        text-align: center;
-        margin-bottom: 10px;
-      }
+  .saw-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  }
 
-      h3 {
-        color: #70452c;
-        margin-top: 30px;
-      }
+  .saw-card h3 {
+    color: #70452c;
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
 
-      .keterangan {
-        text-align: center;
-        color: #777;
-        margin-bottom: 25px;
-      }
+  .saw-note {
+    background: #fff3cd;
+    padding: 16px;
+    border-radius: 9px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+  }
 
-      .catatan {
-        background: #fff3cd;
-        padding: 15px;
-        border-radius: 8px;
-        margin-bottom: 25px;
-        line-height: 1.6;
-      }
+  .saw-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
 
-      .table-wrapper {
-        width: 100%;
-        overflow-x: auto;
-      }
+  .saw-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
 
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-      }
+  .saw-table th,
+  .saw-table td {
+    padding: 13px;
+    border: 1px solid #e5ddd5;
+    text-align: center;
+  }
 
-      th,
-      td {
-        padding: 13px;
-        border: 1px solid #ddd;
-        text-align: center;
-      }
+  .saw-table th {
+    background: #70452c;
+    color: white;
+  }
 
-      th {
-        background: #70452c;
-        color: white;
-      }
+  .saw-table tbody tr:nth-child(even) {
+    background: #f8f5f0;
+  }
 
-      tr:nth-child(even) {
-        background: #f7f1eb;
-      }
+  .saw-table tbody tr:hover {
+    background: #f1e8df;
+  }
 
-      .atas {
-        color: #187044;
-        font-weight: bold;
-      }
+  .kategori-atas {
+    color: #187044;
+    font-weight: bold;
+  }
 
-      .menengah {
-        color: #b36b00;
-        font-weight: bold;
-      }
+  .kategori-menengah {
+    color: #b36b00;
+    font-weight: bold;
+  }
 
-      .dasar {
-        color: #555;
-        font-weight: bold;
-      }
+  .kategori-dasar {
+    color: #555;
+    font-weight: bold;
+  }
 
-      .keterangan-bobot {
-        color: #777;
-        font-size: 13px;
-        margin-top: 10px;
-      }
+  .saw-info {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
 
-      .kembali {
-        display: inline-block;
-        margin-top: 25px;
-        color: #70452c;
-        text-decoration: none;
-        font-weight: bold;
-      }
+  .saw-back {
+    display: inline-block;
+    color: #70452c;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 5px;
+  }
 
-      .kembali:hover {
-        text-decoration: underline;
-      }
+  .saw-back:hover {
+    text-decoration: underline;
+  }
 
-      @media (max-width: 600px) {
-        body {
-          padding: 12px;
-        }
+  @media (max-width: 600px) {
+    .saw-page {
+      padding: 15px;
+      margin: 20px auto;
+    }
 
-        .container {
-          padding: 18px;
-        }
+    .saw-card {
+      padding: 16px;
+    }
 
-        th,
-        td {
-          padding: 9px;
-          font-size: 13px;
-        }
-      }
-    </style>
-  </head>
+    .saw-header h1 {
+      font-size: 24px;
+    }
 
-  <body>
-    <div class="container">
-      <h1>Rekomendasi Harga Batik</h1>
+    .saw-table th,
+    .saw-table td {
+      padding: 9px;
+      font-size: 13px;
+    }
+  }
+</style>
 
-      <p class="keterangan">
-        Sistem Pendukung Keputusan Menggunakan Metode Simple Additive Weighting
-        (SAW)
-      </p>
+<div class="saw-page">
+  <div class="saw-header">
+    <h1>Rekomendasi Harga Batik</h1>
+    <p>
+      Sistem Pendukung Keputusan Menggunakan Metode Simple Additive Weighting
+      (SAW)
+    </p>
+  </div>
 
-      <div class="catatan">
-        <strong>Catatan:</strong>
-        {{ keterangan }} Data dan bobot merupakan data simulasi kelompok, bukan
-        data transaksi nyata.
-      </div>
+  <div class="saw-note">
+    <strong>Catatan:</strong>
+    {{ keterangan }} Data dan bobot merupakan data simulasi kelompok, bukan data
+    transaksi nyata.
+  </div>
 
-      <h3>Kriteria dan Bobot Penilaian</h3>
+  <div class="saw-card">
+    <h3>Kriteria dan Bobot Penilaian</h3>
 
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Kode</th>
-              <th>Nama Kriteria</th>
-              <th>Jenis</th>
-              <th>Bobot</th>
-            </tr>
-          </thead>
+    <div class="saw-table-wrapper">
+      <table class="saw-table">
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Nama Kriteria</th>
+            <th>Jenis</th>
+            <th>Bobot</th>
+          </tr>
+        </thead>
 
-          <tbody>
-            {% for item in kriteria %}
-            <tr>
-              <td>{{ item.kode }}</td>
-              <td>{{ item.nama }}</td>
-              <td>{{ item.jenis|title }}</td>
-              <td>{{ item.bobot|floatformat:2 }}</td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-
-      <p class="keterangan-bobot">
-        Keterangan: Benefit berarti semakin besar nilai semakin baik, sedangkan
-        Cost berarti semakin kecil nilai semakin baik.
-      </p>
-
-      <h3>Hasil Perankingan SAW</h3>
-
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Peringkat</th>
-              <th>Alternatif Produk Batik</th>
-              <th>Nilai SAW</th>
-              <th>Kategori Harga</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {% for item in hasil %}
-            <tr>
-              <td>{{ forloop.counter }}</td>
-              <td>{{ item.nama }}</td>
-              <td>{{ item.skor|floatformat:3 }}</td>
-
-              <td>
-                {% if item.kategori == "Atas" %}
-                <span class="atas">Atas</span>
-                {% elif item.kategori == "Menengah" %}
-                <span class="menengah">Menengah</span>
-                {% else %}
-                <span class="dasar">Dasar</span>
-                {% endif %}
-              </td>
-            </tr>
-            {% empty %}
-            <tr>
-              <td colspan="4">Data alternatif belum tersedia.</td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Keterangan Kategori</h3>
-
-      <ul>
-        <li><strong>Atas:</strong> Nilai SAW minimal 0,80.</li>
-        <li>
-          <strong>Menengah:</strong> Nilai SAW 0,65 sampai kurang dari 0,80.
-        </li>
-        <li><strong>Dasar:</strong> Nilai SAW di bawah 0,65.</li>
-      </ul>
-
-      <a href="/" class="kembali">← Kembali ke Beranda</a>
+        <tbody>
+          {% for item in kriteria %}
+          <tr>
+            <td>{{ item.kode }}</td>
+            <td>{{ item.nama }}</td>
+            <td>{{ item.jenis|title }}</td>
+            <td>{{ item.bobot|floatformat:2 }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">Data kriteria belum tersedia.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
-  </body>
-</html>
+
+    <p class="saw-info">
+      Keterangan: Benefit berarti semakin besar nilai semakin baik, sedangkan
+      Cost berarti semakin kecil nilai semakin baik.
+    </p>
+  </div>
+
+  <div class="saw-card">
+    <h3>Hasil Perankingan SAW</h3>
+
+    <div class="saw-table-wrapper">
+      <table class="saw-table">
+        <thead>
+          <tr>
+            <th>Peringkat</th>
+            <th>Alternatif Produk Batik</th>
+            <th>Nilai SAW</th>
+            <th>Kategori Harga</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in hasil %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ item.nama }}</td>
+            <td>{{ item.skor|floatformat:3 }}</td>
+            <td>
+              {% if item.kategori == "Atas" %}
+              <span class="kategori-atas">Atas</span>
+              {% elif item.kategori == "Menengah" %}
+              <span class="kategori-menengah">Menengah</span>
+              {% else %}
+              <span class="kategori-dasar">Dasar</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">Data alternatif belum tersedia.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="saw-card">
+    <h3>Keterangan Kategori</h3>
+
+    <ul>
+      <li><strong>Atas:</strong> Nilai SAW minimal 0,80.</li>
+      <li>
+        <strong>Menengah:</strong>
+        Nilai SAW 0,65 sampai kurang dari 0,80.
+      </li>
+      <li><strong>Dasar:</strong> Nilai SAW di bawah 0,65.</li>
+    </ul>
+  </div>
+
+  <a href="/" class="saw-back">← Kembali ke Beranda</a>
+</div>
+{% endblock %}

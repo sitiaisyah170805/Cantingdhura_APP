@@ -1,176 +1,243 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rekomendasi Harga Batik - Cantingdhura</title>
+{% extends 'core/base.html' %} {% block title %}Rekomendasi Harga SAW |
+Cantingdhurâ{% endblock %} {% block content %}
+<style>
+  .saw-page {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 25px;
+    color: #443126;
+  }
 
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        background: #f8f5f0;
-        margin: 0;
-        padding: 30px;
-        color: #333;
-      }
+  .saw-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
 
-      .container {
-        max-width: 1000px;
-        margin: auto;
-        background: white;
-        padding: 25px;
-        border-radius: 12px;
-      }
+  .saw-header h1 {
+    color: #70452c;
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
 
-      h1 {
-        color: #70452c;
-        text-align: center;
-      }
+  .saw-header p {
+    color: #777;
+    line-height: 1.6;
+  }
 
-      .keterangan {
-        text-align: center;
-        color: #777;
-        margin-bottom: 25px;
-      }
+  .saw-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  }
 
-      .catatan {
-        background: #fff3cd;
-        padding: 12px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-      }
+  .saw-card h3 {
+    color: #70452c;
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
 
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
+  .saw-note {
+    background: #fff3cd;
+    padding: 16px;
+    border-radius: 9px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+  }
 
-      th,
-      td {
-        padding: 13px;
-        border: 1px solid #ddd;
-        text-align: center;
-      }
+  .saw-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
 
-      th {
-        background: #70452c;
-        color: white;
-      }
+  .saw-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
 
-      tr:nth-child(even) {
-        background: #f7f1eb;
-      }
+  .saw-table th,
+  .saw-table td {
+    padding: 13px;
+    border: 1px solid #e5ddd5;
+    text-align: center;
+  }
 
-      .premium {
-        color: #187044;
-        font-weight: bold;
-      }
+  .saw-table th {
+    background: #70452c;
+    color: white;
+  }
 
-      .menengah {
-        color: #b36b00;
-        font-weight: bold;
-      }
+  .saw-table tbody tr:nth-child(even) {
+    background: #f8f5f0;
+  }
 
-      .dasar {
-        color: #555;
-        font-weight: bold;
-      }
+  .saw-table tbody tr:hover {
+    background: #f1e8df;
+  }
 
-      .kembali {
-        display: inline-block;
-        margin-top: 20px;
-        color: #70452c;
-        text-decoration: none;
-      }
-    </style>
-  </head>
+  .kategori-atas {
+    color: #187044;
+    font-weight: bold;
+  }
 
-  <body>
-    <div class="container">
-      <h1>Rekomendasi Harga Batik</h1>
+  .kategori-menengah {
+    color: #b36b00;
+    font-weight: bold;
+  }
 
-      <p class="keterangan">
-        Sistem Pendukung Keputusan Menggunakan Metode SAW
-      </p>
+  .kategori-dasar {
+    color: #555;
+    font-weight: bold;
+  }
 
-      <div class="catatan">
-        <strong>Catatan:</strong>
-        Data dan bobot perhitungan merupakan data simulasi dari kelompok, bukan
-        data transaksi nyata.
-      </div>
+  .saw-info {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
 
-      <h3>Hasil Perankingan SAW</h3>
+  .saw-back {
+    display: inline-block;
+    color: #70452c;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 5px;
+  }
 
-      <table>
+  .saw-back:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    .saw-page {
+      padding: 15px;
+      margin: 20px auto;
+    }
+
+    .saw-card {
+      padding: 16px;
+    }
+
+    .saw-header h1 {
+      font-size: 24px;
+    }
+
+    .saw-table th,
+    .saw-table td {
+      padding: 9px;
+      font-size: 13px;
+    }
+  }
+</style>
+
+<div class="saw-page">
+  <div class="saw-header">
+    <h1>Rekomendasi Harga Batik</h1>
+    <p>
+      Sistem Pendukung Keputusan Menggunakan Metode Simple Additive Weighting
+      (SAW)
+    </p>
+  </div>
+
+  <div class="saw-note">
+    <strong>Catatan:</strong>
+    {{ keterangan }} Data dan bobot merupakan data simulasi kelompok, bukan data
+    transaksi nyata.
+  </div>
+
+  <div class="saw-card">
+    <h3>Kriteria dan Bobot Penilaian</h3>
+
+    <div class="saw-table-wrapper">
+      <table class="saw-table">
         <thead>
           <tr>
-            <th>Peringkat</th>
-            <th>Produk Batik</th>
-            <th>Nilai SAW</th>
-            <th>Kategori Harga</th>
-            <th>Biaya Simulasi</th>
+            <th>Kode</th>
+            <th>Nama Kriteria</th>
+            <th>Jenis</th>
+            <th>Bobot</th>
           </tr>
         </thead>
 
         <tbody>
+          {% for item in kriteria %}
           <tr>
-            <td>1</td>
-            <td>Batik Tulis Halus - Flora</td>
-            <td>0,890</td>
-            <td class="premium">Premium</td>
-            <td>Rp450.000</td>
+            <td>{{ item.kode }}</td>
+            <td>{{ item.nama }}</td>
+            <td>{{ item.jenis|title }}</td>
+            <td>{{ item.bobot|floatformat:2 }}</td>
           </tr>
-
+          {% empty %}
           <tr>
-            <td>2</td>
-            <td>Batik Tulis - Fauna</td>
-            <td>0,731</td>
-            <td class="menengah">Menengah</td>
-            <td>Rp350.000</td>
+            <td colspan="4">Data kriteria belum tersedia.</td>
           </tr>
-
-          <tr>
-            <td>3</td>
-            <td>Batik Tulis - Geometris</td>
-            <td>0,675</td>
-            <td class="menengah">Menengah</td>
-            <td>Rp300.000</td>
-          </tr>
-
-          <tr>
-            <td>4</td>
-            <td>Batik Tulis - Kontemporer</td>
-            <td>0,666</td>
-            <td class="menengah">Menengah</td>
-            <td>Rp320.000</td>
-          </tr>
-
-          <tr>
-            <td>5</td>
-            <td>Batik Cap - Klasik</td>
-            <td>0,550</td>
-            <td class="dasar">Dasar</td>
-            <td>Rp120.000</td>
-          </tr>
-
-          <tr>
-            <td>6</td>
-            <td>Batik Cap - Kontemporer</td>
-            <td>0,538</td>
-            <td class="dasar">Dasar</td>
-            <td>Rp130.000</td>
-          </tr>
+          {% endfor %}
         </tbody>
       </table>
-
-      <p>
-        <strong>Keterangan:</strong>
-        Kategori premium memiliki nilai SAW minimal 0,80. Kategori menengah
-        memiliki nilai 0,65 sampai kurang dari 0,80. Kategori dasar memiliki
-        nilai di bawah 0,65.
-      </p>
-
-      <a href="/" class="kembali">← Kembali ke Beranda</a>
     </div>
-  </body>
-</html>
+
+    <p class="saw-info">
+      Keterangan: Benefit berarti semakin besar nilai semakin baik, sedangkan
+      Cost berarti semakin kecil nilai semakin baik.
+    </p>
+  </div>
+
+  <div class="saw-card">
+    <h3>Hasil Perankingan SAW</h3>
+
+    <div class="saw-table-wrapper">
+      <table class="saw-table">
+        <thead>
+          <tr>
+            <th>Peringkat</th>
+            <th>Alternatif Produk Batik</th>
+            <th>Nilai SAW</th>
+            <th>Kategori Harga</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in hasil %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ item.nama }}</td>
+            <td>{{ item.skor|floatformat:3 }}</td>
+            <td>
+              {% if item.kategori == "Atas" %}
+              <span class="kategori-atas">Atas</span>
+              {% elif item.kategori == "Menengah" %}
+              <span class="kategori-menengah">Menengah</span>
+              {% else %}
+              <span class="kategori-dasar">Dasar</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">Data alternatif belum tersedia.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="saw-card">
+    <h3>Keterangan Kategori</h3>
+
+    <ul>
+      <li><strong>Atas:</strong> Nilai SAW minimal 0,80.</li>
+      <li>
+        <strong>Menengah:</strong>
+        Nilai SAW 0,65 sampai kurang dari 0,80.
+      </li>
+      <li><strong>Dasar:</strong> Nilai SAW di bawah 0,65.</li>
+    </ul>
+  </div>
+
+  <a href="/" class="saw-back">← Kembali ke Beranda</a>
+</div>
+{% endblock %}
